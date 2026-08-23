@@ -18,7 +18,7 @@ function onYouTubeIframeAPIReady() {
 }
 async function loadLibrary() {
     try {
-        const r=await fetch('/karaoke-library?t='+Date.now(), {
+        const r=await fetch('./karaoke-library.json?t='+Date.now(), {
             cache:'no-store'
         }
         );
