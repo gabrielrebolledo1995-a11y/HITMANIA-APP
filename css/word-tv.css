@@ -1,0 +1,730 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #02020a;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    object-position: center;
+    z-index: 0;
+}
+
+.screen {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+
+    /* Exactamente el mismo tamaño 16:9 que la imagen */
+    width: min(100vw, 177.7778vh);
+    height: min(100vh, 56.25vw);
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+    background: transparent;
+}
+
+/* Por ahora ocultamos todo el contenido viejo */
+.top-bar,
+.game-layout,
+.bottom-message,
+.fullscreen {
+    visibility: hidden;
+}
+
+/* La ruleta sigue disponible por encima */
+.roulette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+}
+/* CRONÓMETRO REAL */
+.timer {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 10;
+
+    /* Ahora estos porcentajes se calculan sobre la imagen */
+    left: 65.97%;
+    top: 20.7%;
+    width: 8.7%;
+    height: 14.7%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    color: white;
+    font-size: clamp(48px, 5.5vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #8b4cff,
+        0 0 30px #00bfff;
+}
+/* =========================================
+   PUNTAJE EQUIPO 1
+========================================= */
+
+#score1{
+    visibility: visible !important;
+
+    position: absolute !important;
+
+    left: 5.3%;
+    top: 52.9%;
+
+    width: 13%;
+    height: 24%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+
+    color: #d96bff;
+
+    font-size: 170px;
+    font-weight: 900;
+    line-height: 1;
+
+    text-shadow:
+        0 0 10px #ffb3ff,
+        0 0 25px #c04dff,
+        0 0 45px #8f2cff,
+        0 0 70px #8f2cff;
+
+    transition: all .25s ease;
+}
+/* =========================================
+   PUNTAJE EQUIPO 2
+========================================= */
+
+#score2{
+
+    visibility: visible !important;
+
+    position: absolute !important;
+
+    left: 81.9%;
+    top: 53.2%;
+
+    width: 13%;
+    height: 24%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:transparent;
+
+    color:#3fd5ff;
+
+    font-size:170px;
+    font-weight:900;
+    line-height:1;
+
+    text-shadow:
+        0 0 10px #9feeff,
+        0 0 25px #4dcfff,
+        0 0 45px #00aaff,
+        0 0 70px #009dff;
+
+    transition:all .25s ease;
+}
+/* =========================================
+   CATEGORÍA ACTUAL
+========================================= */
+
+#categoryName {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 10;
+
+    left: 30.1%;
+    top: 23%;
+    width: 31.3%;
+    height: 9.5%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 18px !important;
+
+    background: rgba(7, 5, 25, .58) !important;
+    border: 1px solid rgba(167, 96, 255, .42) !important;
+    border-radius: 18px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 0 18px rgba(129, 71, 255, .18);
+
+    font-size: clamp(17px, 1.7vw, 31px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    filter: brightness(2);
+
+    background-image: linear-gradient(
+        90deg,
+        #d76cff 0%,
+        #a96dff 30%,
+        #7798ff 65%,
+        #39d5ff 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+
+    text-shadow:
+    0 0 6px rgba(215,108,255,.45),
+    0 0 12px rgba(57,213,255,.25);
+
+    overflow: hidden;
+}
+#categoryName::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 18px;
+    background: rgba(7, 5, 25, .58);
+    border: 1px solid rgba(167, 96, 255, .42);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 0 18px rgba(129, 71, 255, .18);
+}
+/* =========================================
+   DISCO CON MOVIMIENTO
+========================================= */
+
+#stage {
+    pointer-events: none;
+}
+
+/* Animación suave simulando que el vinilo está reproduciendo */
+.screen::before {
+    content: "";
+    position: absolute;
+    z-index: 4;
+
+    left: 38.4%;
+    top: 35.1%;
+    width: 23.4%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            transparent 0 6px,
+            rgba(255,255,255,.035) 7px 8px
+        );
+
+    animation: vinylSpin 16s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes vinylSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Luz pulsante en el centro del disco */
+.screen::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+
+    left: 47.1%;
+    top: 54.4%;
+    width: 5.8%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.95) 0 5%,
+            rgba(191,92,255,.85) 18%,
+            rgba(0,191,255,.35) 48%,
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 18px #b85cff,
+        0 0 38px rgba(0,191,255,.75);
+
+    animation: vinylPulse 1.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes vinylPulse {
+    from {
+        transform: scale(.82);
+        opacity: .55;
+    }
+
+    to {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+/* =========================================
+   REVELACIÓN DE LA RESPUESTA
+========================================= */
+
+/* Quitamos definitivamente los signos de pregunta */
+.hidden-answer {
+    display: none !important;
+}
+
+/* Nombre de la canción */
+.answer-title {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 30.3%;
+    top: 40%;
+    width: 39.4%;
+    height: 5.2%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 12px 18px 2px !important;
+
+    color: #ffffff;
+    background: rgba(3, 3, 18, .96) !important;
+    border-radius: 18px 18px 0 0;
+
+    font-size: clamp(17px, 1.65vw, 30px);
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+
+    text-shadow:
+        0 0 7px rgba(255,255,255,.55),
+        0 0 15px rgba(185,91,255,.50);
+
+    animation: answerTitleIn .55s ease both;
+}
+
+/* Artista */
+.answer-artist {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 30.3%;
+    top: 99%;
+    width: 39.4%;
+    height: 3.8%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 18px 7px !important;
+
+    color: #67dcff;
+    background: rgba(3, 3, 18, .96) !important;
+    border-radius: 0 0 18px 18px;
+
+    font-size: clamp(12px, 1.1vw, 20px);
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+
+    text-shadow: 0 0 8px rgba(57,213,255,.55);
+
+    animation: answerArtistIn .7s .12s ease both;
+}
+
+@keyframes answerTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.92);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes answerArtistIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PALABRA MUSICAL
+========================================= */
+
+.word-center {
+    position: absolute !important;
+
+    left: 28%;
+    top: 18%;
+
+    width: 44%;
+    height: 64%;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.word-game-title {
+    color: #ffffff;
+    font-size: clamp(30px, 3vw, 56px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 20px #b85cff,
+        0 0 34px #00bfff;
+}
+
+.slot-machine {
+    width: 92%;
+    padding: 24px;
+
+    border-radius: 28px;
+    border: 2px solid rgba(166, 96, 255, .55);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(22, 10, 58, .94),
+            rgba(5, 5, 22, .95)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 0 32px rgba(139,76,255,.35);
+}
+
+.slot-label {
+    margin-bottom: 18px;
+
+    color: #d8d3ff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.slot-window {
+    height: 175px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+    border: 2px solid rgba(255,255,255,.13);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(139,76,255,.22),
+            rgba(3,3,18,.96) 68%
+        );
+}
+
+.word-display {
+    width: 100%;
+
+    color: #ffffff;
+    font-size: clamp(42px, 5vw, 90px);
+    font-weight: 1000;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 22px #b85cff,
+        0 0 40px #00bfff;
+}
+
+.word-time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.word-time-box .timer-label {
+    color: #d8d3ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+#wordTimer {
+    margin-top: 8px;
+
+    color: #ffffff;
+    font-size: clamp(70px, 7vw, 120px);
+    font-weight: 900;
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 22px #8b4cff,
+        0 0 38px #00bfff;
+}
+
+/* =========================================
+   PALABRA MUSICAL — CORRECCIÓN DEL CENTRO
+========================================= */
+
+/* Ocultamos únicamente las partes del juego clásico */
+.category-label,
+.category-name,
+.song-display,
+.roulette-overlay,
+.bottom-message {
+    display: none !important;
+}
+
+/* Mostramos y ubicamos el centro de Palabra Musical */
+.word-center {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 10;
+
+    left: 28%;
+    top: 16%;
+    width: 44%;
+    height: 68%;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Título del juego */
+.word-game-title {
+    visibility: visible !important;
+    display: block !important;
+
+    color: #ffffff;
+    font-size: clamp(28px, 3vw, 54px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 20px #b85cff,
+        0 0 34px #00bfff;
+}
+
+/* Tragamonedas */
+.slot-machine {
+    visibility: visible !important;
+    display: block !important;
+
+    width: 92%;
+    padding: 22px;
+
+    border-radius: 28px;
+    border: 2px solid rgba(166, 96, 255, .55);
+
+    background: rgba(5, 5, 22, .92);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 0 32px rgba(139,76,255,.35);
+}
+
+.slot-label {
+    display: block !important;
+    margin-bottom: 16px;
+
+    color: #d8d3ff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.slot-window {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    height: 170px;
+    overflow: hidden;
+
+    border-radius: 22px;
+    border: 2px solid rgba(255,255,255,.13);
+
+    background: rgba(3, 3, 18, .96);
+}
+
+.word-display {
+    display: block !important;
+    visibility: visible !important;
+
+    width: 100%;
+
+    color: #ffffff;
+    font-size: clamp(40px, 5vw, 86px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 22px #b85cff,
+        0 0 40px #00bfff;
+}
+
+/* Cronómetro propio del juego */
+.word-time-box {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+}
+
+#wordTimer {
+    visibility: visible !important;
+    position: static !important;
+
+    width: auto !important;
+    height: auto !important;
+    margin: 5px 0 0 !important;
+    padding: 0 !important;
+
+    color: #ffffff;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: clamp(64px, 7vw, 115px);
+    font-weight: 900;
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 22px #8b4cff,
+        0 0 38px #00bfff;
+}
+
+/* OCULTAR ELEMENTOS DEL JUEGO CLÁSICO */
+.category-label,
+.category-name,
+.song-display,
+.bottom-message,
+.roulette-overlay {
+    display: none !important;
+}
+
+/* Ocultar el disco dibujado con efectos del juego clásico */
+.screen::before,
+.screen::after {
+    display: none !important;
+}
+
+/* TÍTULO PALABRA MUSICAL EN EL RECUADRO SUPERIOR */
+.word-header {
+    position: absolute;
+    left: 8%;
+    top: 0%;
+    width: 67%;
+    height: 18%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-size: clamp(24px, 2.5vw, 46px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.55),
+        0 0 18px rgba(184,92,255,.55),
+        0 0 28px rgba(0,191,255,.35);
+
+    z-index: 20;
+}

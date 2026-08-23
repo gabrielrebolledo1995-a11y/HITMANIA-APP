@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   HITMANÍA Studio
+  </title>
+  <link href="css/studio.css" rel="stylesheet"/>
+  <link href="css/show-queue.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="wrap">
+   <div class="top">
+    <div class="logo">
+     HITMANÍA STUDIO
+    </div>
+    <button class="btn" onclick="location.href='conductor.html'">
+     ← VOLVER AL JUEGO
+    </button>
+   </div>
+   <div class="tabs">
+    <button class="btn tab active" id="classicTab" onclick="showPanel('classic')">
+     🎵 JUEGO CLÁSICO
+    </button>
+    <button class="btn tab" id="karaokeTab" onclick="showPanel('karaoke')">
+     🎤 KARAOKE
+    </button>
+    <button class="btn tab" id="configTab" onclick="showPanel('config')">
+     ⚙️ CONFIGURACIÓN
+    </button>
+   </div>
+   <div class="panel active" id="classicPanel">
+    <section class="card">
+     <h2>
+      Preparar una canción clásica
+     </h2>
+     <p class="help">
+      Se usa antes del juego. Guardá el enlace de Spotify una sola vez.
+     </p>
+     <div class="form">
+      <input id="title" placeholder="Nombre de la canción"/>
+      <input id="artist" placeholder="Artista"/>
+      <input class="full" id="category" list="cats" placeholder="Categoría"/>
+      <datalist id="cats">
+      </datalist>
+      <input id="start" min="0" placeholder="Segundo de inicio" type="number" value="30"/>
+      <input id="spotifyUrl" placeholder="Enlace de Spotify"/>
+      <div class="formactions">
+       <button class="btn spotify" onclick="searchSpotify()">
+        🔎 BUSCAR EN SPOTIFY
+       </button>
+       <button class="btn" id="saveBtn" onclick="saveSong()">
+        ＋ GUARDAR CANCIÓN
+       </button>
+       <button class="btn" id="cancelBtn" onclick="cancelEdit()" style="display:none;background:#555">
+        CANCELAR
+       </button>
+      </div>
+     </div>
+    </section>
+    <div class="classicWorkspace">
+     <section class="card">
+      <h2>
+       Biblioteca clásica
+      </h2>
+      <input class="search" id="search" oninput="renderClassic()" placeholder="🔍 Buscar canción, artista o categoría"/>
+      <div class="stats" id="stats">
+      </div>
+      <div id="rows">
+      </div>
+     </section>
+     <section class="card showQueueCard">
+      <div class="showQueueHeader">
+       <div>
+        <h2>
+         🎮 Cola del Juego Clásico
+        </h2>
+        <p class="help">
+         Prepará de antemano las canciones de la ronda clásica. Arrastralas para cambiar el orden.
+        </p>
+        <div class="showQueueSummary" id="showQueueSummary">
+         0 canciones · 0 min aprox.
+        </div>
+       </div>
+       <button class="btn queueClear" onclick="clearShowQueue()">
+        🗑 VACIAR
+       </button>
+      </div>
+      <div class="stats" id="showQueueStats">
+       Cargando cola...
+      </div>
+      <div id="showQueueRows">
+      </div>
+     </section>
+    </div>
+   </div>
+   <div class="panel" id="karaokePanel">
+    <section class="card">
+     <h2>
+      Preparar Karaoke
+     </h2>
+     <p class="help">
+      Pegás cada enlace una sola vez. Después la canción queda guardada en la base de HITMANÍA. Reproducí el video y tocá
+      <b>
+       Marcar desafío
+      </b>
+      justo donde querés que el programa pause automáticamente.
+     </p>
+     <div class="form">
+      <input id="kTitle" placeholder="Nombre de la canción"/>
+      <input id="kArtist" placeholder="Artista"/>
+      <input id="kCategory" placeholder="Categoría"/>
+      <input id="kUrl" placeholder="Enlace de YouTube"/>
+      <input id="kStartAt" min="0" placeholder="Comenzar video desde" step="0.1" type="number" value="0"/>
+      <input id="kChallengeAt" min="0" placeholder="Segundo del desafío" step="0.1" type="number" value="30"/>
+      <div class="formactions">
+       <button class="btn youtube" onclick="loadPreview()">
+        ▶ CARGAR / PROBAR VIDEO
+       </button>
+       <button class="btn mark" onclick="markChallenge()">
+        ⭐ MARCAR DESAFÍO AHORA
+       </button>
+       <button class="btn" id="kSaveBtn" onclick="saveKaraoke()">
+        ＋ GUARDAR KARAOKE
+       </button>
+       <button class="btn" id="kCancelBtn" onclick="cancelKEdit()" style="display:none;background:#555">
+        CANCELAR
+       </button>
+      </div>
+     </div>
+     <div class="videoWrap">
+      <div id="previewPlayer">
+      </div>
+     </div>
+     <div class="status" id="kStatus">
+      La base se guarda dentro de la carpeta de HITMANÍA.
+     </div>
+    </section>
+    <div class="karaokeWorkspace">
+     <section class="card">
+      <h2>
+       Biblioteca Karaoke
+      </h2>
+      <input class="search" id="kSearch" oninput="renderKaraoke()" placeholder="🔍 Buscar canción, artista o categoría"/>
+      <div class="stats" id="kStats">
+      </div>
+      <div id="kRows">
+      </div>
+     </section>
+     <section class="card karaokeQueueCard">
+      <div class="showQueueHeader">
+       <div>
+        <h2>
+         🎤 Cola del Juego Karaoke
+        </h2>
+        <p class="help">
+         Prepará las canciones de la ronda Karaoke. Arrastralas para cambiar el orden.
+        </p>
+        <div class="showQueueSummary" id="karaokeQueueSummary">
+         0 karaokes · 0 min aprox.
+        </div>
+       </div>
+       <button class="btn queueClear" onclick="clearKaraokeQueue()">
+        🗑 VACIAR
+       </button>
+      </div>
+      <div class="stats" id="karaokeQueueStats">
+       Cargando cola...
+      </div>
+      <div id="karaokeQueueRows">
+      </div>
+     </section>
+    </div>
+   </div>
+   <div class="panel" id="configPanel">
+    <section class="card">
+     <h2>
+      ⚙️ Configuración general
+     </h2>
+     <p class="help">
+      Estos ajustes quedan guardados en este navegador. En la próxima etapa los conectaremos con Conductor y TV.
+     </p>
+     <div class="configGrid">
+      <div class="configItem">
+       <label for="cfgRoundTime">
+        ⏱ Tiempo de ronda (segundos)
+       </label>
+       <input id="cfgRoundTime" max="600" min="5" type="number" value="30"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgCorrectPoints">
+        🏆 Puntos por acierto
+       </label>
+       <input id="cfgCorrectPoints" max="100" min="-100" type="number" value="1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgErrorPoints">
+        ❌ Puntos por error
+       </label>
+       <input id="cfgErrorPoints" max="100" min="-100" type="number" value="-1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgTeam1">
+        👥 Nombre del equipo 1
+       </label>
+       <input id="cfgTeam1" maxlength="30" type="text" value="Equipo 1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgTeam2">
+        👥 Nombre del equipo 2
+       </label>
+       <input id="cfgTeam2" maxlength="30" type="text" value="Equipo 2"/>
+      </div>
+      <div class="configItem">
+       <label>
+        Opciones visuales y de sonido
+       </label>
+       <div class="checkItem">
+        <input checked="" id="cfgShowTimer" type="checkbox"/>
+        <span>
+         Mostrar cronómetro en TV
+        </span>
+       </div>
+       <div class="checkItem">
+        <input checked="" id="cfgSounds" type="checkbox"/>
+        <span>
+         Activar sonidos
+        </span>
+       </div>
+       <div class="checkItem">
+        <input checked="" id="cfgAnimations" type="checkbox"/>
+        <span>
+         Activar animaciones
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="configActions">
+      <button class="btn" onclick="saveConfig()">
+       💾 GUARDAR CONFIGURACIÓN
+      </button>
+      <button class="btn" onclick="resetConfig()" style="background:#555">
+       ↺ RESTABLECER
+      </button>
+     </div>
+     <div class="status" id="configStatus">
+      Configuración lista.
+     </div>
+    </section>
+   </div>
+  </div>
+  <div class="versionBadge">
+   <b>
+    HITMANÍA Studio
+   </b>
+   v10.6.6
+  </div>
+  <script src="https://www.youtube.com/iframe_api">
+  </script>
+  <script src="js/studio.js">
+  </script>
+  <script src="js/show-queue.js">
+  </script>
+  <script src="js/karaoke-queue.js">
+  </script>
+  <div aria-live="polite" class="showQueueToast" id="showQueueToast" role="status" style="display:none">
+  </div>
+  <div aria-live="polite" class="showQueueToast" id="karaokeQueueToast" role="status" style="display:none">
+  </div>
+ </body>
+</html>

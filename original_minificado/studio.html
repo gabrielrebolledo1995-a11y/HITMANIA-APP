@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   HITMANÍA Studio
+  </title>
+  <style>
+   *{box-sizing:border-box}body{margin:0;color:#fff;font-family:Arial;background:radial-gradient(circle at 10% 10%,#5924b966,transparent 35%),#070713}.wrap{max-width:1280px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:34px;font-weight:900;background:linear-gradient(90deg,#bd63ff,#00d5ff);-webkit-background-clip:text;color:transparent}.btn{border:0;border-radius:12px;padding:13px 16px;color:#fff;background:linear-gradient(90deg,#743bff,#008cff);font-weight:900;cursor:pointer}.tabs{display:flex;gap:10px;margin-top:18px}.tab{background:#ffffff0c;border:1px solid #ffffff20}.tab.active{background:linear-gradient(90deg,#743bff,#008cff)}.panel{display:none}.panel.active{display:block}.card{margin-top:18px;background:#0c0c22e8;border:1px solid #ffffff1f;border-radius:22px;padding:20px}.help{color:#b8c6ff;line-height:1.5}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form input{padding:15px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff0b;color:#fff}.full{grid-column:1/-1}.formactions{display:flex;gap:10px;grid-column:1/-1;flex-wrap:wrap}.spotify{background:linear-gradient(90deg,#159f70,#1ed760)}.youtube{background:linear-gradient(90deg,#b82f54,#ff496f)}.search{width:100%;margin:18px 0 8px;padding:15px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff0b;color:#fff}.stats{color:#b8c6ff;font-weight:800;margin:12px 0}.songrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff12;align-items:center}.meta{color:#aeb8e8;margin-top:5px}.small{padding:9px 11px;border:0;border-radius:9px;color:#fff;font-weight:800;cursor:pointer}.edit{background:#256ba8}.del{background:#a8325c}.open{background:#168c62}.videoWrap{aspect-ratio:16/9;background:#03030b;border-radius:16px;overflow:hidden;border:1px solid #ffffff20;margin-top:12px}.videoWrap iframe{width:100%;height:100%}.mark{background:linear-gradient(90deg,#c33cff,#ff3c9e)}.status{color:#b9c7ff;font-weight:900;margin-top:10px}.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#ffffff10;font-size:12px;margin-left:7px}.configGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.configItem{background:#ffffff08;border:1px solid #ffffff18;border-radius:16px;padding:16px}
+.configItem label{display:block;color:#b8c6ff;font-weight:900;margin-bottom:9px}
+.configItem input[type="text"],.configItem input[type="number"]{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff0b;color:#fff}
+.checkItem{display:flex;align-items:center;gap:12px;font-weight:800}
+.checkItem input{width:20px;height:20px}
+.configActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.versionBadge{position:fixed;right:18px;bottom:14px;background:#09091ddd;border:1px solid #ffffff22;border-radius:12px;padding:9px 12px;color:#b8c6ff;font-size:12px;font-weight:900;backdrop-filter:blur(8px)}
+.versionBadge b{display:block;color:#fff;font-size:13px}
+@media(max-width:750px){.form{grid-template-columns:1fr}.full,.formactions{grid-column:auto}.songrow{grid-template-columns:1fr}.tabs{flex-direction:column}.configGrid{grid-template-columns:1fr}}
+  </style>
+ </head>
+ <body>
+  <div class="wrap">
+   <div class="top">
+    <div class="logo">
+     HITMANÍA STUDIO
+    </div>
+    <button class="btn" onclick="location.href='conductor.html'">
+     ← VOLVER AL JUEGO
+    </button>
+   </div>
+   <div class="tabs">
+    <button class="btn tab active" id="classicTab" onclick="showPanel('classic')">
+     🎵 JUEGO CLÁSICO
+    </button>
+    <button class="btn tab" id="karaokeTab" onclick="showPanel('karaoke')">
+     🎤 KARAOKE
+    </button>
+    <button class="btn tab" id="configTab" onclick="showPanel('config')">
+     ⚙️ CONFIGURACIÓN
+    </button>
+   </div>
+   <div class="panel active" id="classicPanel">
+    <section class="card">
+     <h2>
+      Preparar una canción clásica
+     </h2>
+     <p class="help">
+      Se usa antes del juego. Guardá el enlace de Spotify una sola vez.
+     </p>
+     <div class="form">
+      <input id="title" placeholder="Nombre de la canción"/>
+      <input id="artist" placeholder="Artista"/>
+      <input class="full" id="category" list="cats" placeholder="Categoría"/>
+      <datalist id="cats">
+      </datalist>
+      <input id="start" min="0" placeholder="Segundo de inicio" type="number" value="30"/>
+      <input id="spotifyUrl" placeholder="Enlace de Spotify"/>
+      <div class="formactions">
+       <button class="btn spotify" onclick="searchSpotify()">
+        🔎 BUSCAR EN SPOTIFY
+       </button>
+       <button class="btn" id="saveBtn" onclick="saveSong()">
+        ＋ GUARDAR CANCIÓN
+       </button>
+       <button class="btn" id="cancelBtn" onclick="cancelEdit()" style="display:none;background:#555">
+        CANCELAR
+       </button>
+      </div>
+     </div>
+    </section>
+    <section class="card">
+     <h2>
+      Biblioteca clásica
+     </h2>
+     <input class="search" id="search" oninput="renderClassic()" placeholder="🔍 Buscar canción, artista o categoría"/>
+     <div class="stats" id="stats">
+     </div>
+     <div id="rows">
+     </div>
+    </section>
+   </div>
+   <div class="panel" id="karaokePanel">
+    <section class="card">
+     <h2>
+      Preparar Karaoke
+     </h2>
+     <p class="help">
+      Pegás cada enlace una sola vez. Después la canción queda guardada en la base de HITMANÍA. Reproducí el video y tocá
+      <b>
+       Marcar desafío
+      </b>
+      justo donde querés que el programa pause automáticamente.
+     </p>
+     <div class="form">
+      <input id="kTitle" placeholder="Nombre de la canción"/>
+      <input id="kArtist" placeholder="Artista"/>
+      <input id="kCategory" placeholder="Categoría"/>
+      <input id="kUrl" placeholder="Enlace de YouTube"/>
+      <input id="kStartAt" min="0" placeholder="Comenzar video desde" step="0.1" type="number" value="0"/>
+      <input id="kChallengeAt" min="0" placeholder="Segundo del desafío" step="0.1" type="number" value="30"/>
+      <div class="formactions">
+       <button class="btn youtube" onclick="loadPreview()">
+        ▶ CARGAR / PROBAR VIDEO
+       </button>
+       <button class="btn mark" onclick="markChallenge()">
+        ⭐ MARCAR DESAFÍO AHORA
+       </button>
+       <button class="btn" id="kSaveBtn" onclick="saveKaraoke()">
+        ＋ GUARDAR KARAOKE
+       </button>
+       <button class="btn" id="kCancelBtn" onclick="cancelKEdit()" style="display:none;background:#555">
+        CANCELAR
+       </button>
+      </div>
+     </div>
+     <div class="videoWrap">
+      <div id="previewPlayer">
+      </div>
+     </div>
+     <div class="status" id="kStatus">
+      La base se guarda dentro de la carpeta de HITMANÍA.
+     </div>
+    </section>
+    <section class="card">
+     <h2>
+      Biblioteca Karaoke
+     </h2>
+     <input class="search" id="kSearch" oninput="renderKaraoke()" placeholder="🔍 Buscar canción, artista o categoría"/>
+     <div class="stats" id="kStats">
+     </div>
+     <div id="kRows">
+     </div>
+    </section>
+   </div>
+   <div class="panel" id="configPanel">
+    <section class="card">
+     <h2>
+      ⚙️ Configuración general
+     </h2>
+     <p class="help">
+      Estos ajustes quedan guardados en este navegador. En la próxima etapa los conectaremos con Conductor y TV.
+     </p>
+     <div class="configGrid">
+      <div class="configItem">
+       <label for="cfgRoundTime">
+        ⏱ Tiempo de ronda (segundos)
+       </label>
+       <input id="cfgRoundTime" max="600" min="5" type="number" value="30"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgCorrectPoints">
+        🏆 Puntos por acierto
+       </label>
+       <input id="cfgCorrectPoints" max="100" min="-100" type="number" value="1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgErrorPoints">
+        ❌ Puntos por error
+       </label>
+       <input id="cfgErrorPoints" max="100" min="-100" type="number" value="-1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgTeam1">
+        👥 Nombre del equipo 1
+       </label>
+       <input id="cfgTeam1" maxlength="30" type="text" value="Equipo 1"/>
+      </div>
+      <div class="configItem">
+       <label for="cfgTeam2">
+        👥 Nombre del equipo 2
+       </label>
+       <input id="cfgTeam2" maxlength="30" type="text" value="Equipo 2"/>
+      </div>
+      <div class="configItem">
+       <label>
+        Opciones visuales y de sonido
+       </label>
+       <div class="checkItem">
+        <input checked="" id="cfgShowTimer" type="checkbox"/>
+        <span>
+         Mostrar cronómetro en TV
+        </span>
+       </div>
+       <div class="checkItem">
+        <input checked="" id="cfgSounds" type="checkbox"/>
+        <span>
+         Activar sonidos
+        </span>
+       </div>
+       <div class="checkItem">
+        <input checked="" id="cfgAnimations" type="checkbox"/>
+        <span>
+         Activar animaciones
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="configActions">
+      <button class="btn" onclick="saveConfig()">
+       💾 GUARDAR CONFIGURACIÓN
+      </button>
+      <button class="btn" onclick="resetConfig()" style="background:#555">
+       ↺ RESTABLECER
+      </button>
+     </div>
+     <div class="status" id="configStatus">
+      Configuración lista.
+     </div>
+    </section>
+   </div>
+  </div>
+  <div class="versionBadge">
+   <b>
+    HITMANÍA Studio
+   </b>
+   v10.1.0
+  </div>
+  <script src="https://www.youtube.com/iframe_api">
+  </script>
+  <script>
+   const defaults=[['ROCK NACIONAL','De música ligera','Soda Stereo',12],['REGGAETÓN','Gasolina','Daddy Yankee',18],['PLENA URUGUAYA','Mayonesa','Chocolate',25],['HITS DE LOS 80','Livin’ on a Prayer','Bon Jovi',60],['HITS DE LOS 90','I Want It That Way','Backstreet Boys',45],['HITS DE LOS 2000','Color esperanza','Diego Torres',25],['CUMBIA ARGENTINA','Bombón asesino','Los Palmeras',30],['CUARTETO','La mano de Dios','Rodrigo',20],['POP INTERNACIONAL','Shape of You','Ed Sheeran',40],['BALADAS','Corazón partío','Alejandro Sanz',35],['PELÍCULAS','My Heart Will Go On','Celine Dion',55],['SERIES Y TV','I’ll Be There for You','The Rembrandts',8],['DISNEY','Hakuna Matata','El Rey León',20],['ELECTRÓNICA','Titanium','David Guetta ft. Sia',45],['MÚSICA LATINA','La camisa negra','Juanes',25],['HITS ACTUALES','Flowers','Miley Cyrus',35]].map(x=>({category:x[0],title:x[1],artist:x[2],start:x[3],spotify:''}));let songs;try{songs=JSON.parse(localStorage.getItem('hitmaniaLibrary'))||defaults}catch{songs=defaults}songs=songs.map(s=>({...s,spotify:s.spotify||''}));let editing=-1;
+function showPanel(p){
+  classicPanel.classList.toggle('active',p==='classic');
+  karaokePanel.classList.toggle('active',p==='karaoke');
+  configPanel.classList.toggle('active',p==='config');
+  classicTab.classList.toggle('active',p==='classic');
+  karaokeTab.classList.toggle('active',p==='karaoke');
+  configTab.classList.toggle('active',p==='config');
+  if(p==='karaoke')location.hash='karaoke';
+  else if(p==='config')location.hash='config';
+  else history.replaceState(null,'',location.pathname+location.search);
+}
+function persist(){localStorage.setItem('hitmaniaLibrary',JSON.stringify(songs));renderClassic()}function searchSpotify(){let q=(title.value+' '+artist.value).trim();if(!q){alert('Escribí el nombre o el artista.');return}fetch('/abrir-spotify?q='+encodeURIComponent(q)).catch(()=>window.open('https://open.spotify.com/search/'+encodeURIComponent(q)))}function saveSong(){let s={title:title.value.trim(),artist:artist.value.trim(),category:category.value.trim().toUpperCase(),start:Number(start.value)||0,spotify:spotifyUrl.value.trim()};if(!s.title||!s.artist||!s.category){alert('Completá canción, artista y categoría.');return}if(editing>=0)songs[editing]=s;else songs.push(s);clearForm();persist()}function edit(i){let s=songs[i];editing=i;title.value=s.title;artist.value=s.artist;category.value=s.category;start.value=s.start;spotifyUrl.value=s.spotify||'';saveBtn.textContent='💾 GUARDAR CAMBIOS';cancelBtn.style.display='inline-block';scrollTo({top:0,behavior:'smooth'})}function cancelEdit(){clearForm()}function clearForm(){editing=-1;title.value='';artist.value='';category.value='';start.value=30;spotifyUrl.value='';saveBtn.textContent='＋ GUARDAR CANCIÓN';cancelBtn.style.display='none'}function del(i){if(confirm('¿Eliminar esta canción?')){songs.splice(i,1);persist()}}function openSong(i){let s=songs[i],url=(s.spotify||'').trim(),ep=url?'/abrir-spotify?url='+encodeURIComponent(url):'/abrir-spotify?q='+encodeURIComponent(s.title+' '+s.artist);fetch(ep).catch(()=>window.open(url||('https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist))))}function renderClassic(){let q=search.value.toLowerCase(),filtered=songs.map((s,i)=>({...s,i})).filter(s=>(s.title+' '+s.artist+' '+s.category).toLowerCase().includes(q));rows.innerHTML=filtered.map(s=>`<div class="songrow"><div><b>${esc(s.title)}</b><div class="meta">${esc(s.artist)} · ${esc(s.category)} · desde ${s.start}s ${s.spotify?'· enlace guardado':'· abre búsqueda'}</div></div><div><button class="small open" onclick="openSong(${s.i})">Spotify</button> <button class="small edit" onclick="edit(${s.i})">Editar</button> <button class="small del" onclick="del(${s.i})">Borrar</button></div></div>`).join('')||'<p class="help">No se encontraron canciones.</p>';let cs=[...new Set(songs.map(s=>s.category))];cats.innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join('');stats.textContent=`${songs.length} canciones · ${cs.length} categorías · guardado automático`}
+let kLibrary=[],kEditing=null,preview=null,previewReady=false;
+function onYouTubeIframeAPIReady(){preview=new YT.Player('previewPlayer',{height:'100%',width:'100%',videoId:'',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{previewReady=true},onError:e=>{kStatus.textContent='Ese video no permite reproducción incrustada. Probá otro enlace.'}}})}
+function videoId(v){v=(v||'').trim();if(/^[A-Za-z0-9_-]{11}$/.test(v))return v;try{let u=new URL(v);if(u.hostname.includes('youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||'';if(u.searchParams.get('v'))return u.searchParams.get('v');let m=u.pathname.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);return m?m[1]:''}catch{return ''}}
+async function loadKLibrary(){try{let r=await fetch('/karaoke-library?t='+Date.now(),{cache:'no-store'});kLibrary=await r.json();if(!Array.isArray(kLibrary))kLibrary=[]}catch{kLibrary=[];kStatus.textContent='No se pudo leer la biblioteca.'}renderKaraoke()}
+async function saveKLibrary(){let r=await fetch('/karaoke-library',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(kLibrary)});if(!r.ok)throw new Error('save')}
+function loadPreview(){let id=videoId(kUrl.value);if(!id){kStatus.textContent='El enlace de YouTube no parece válido.';return}if(previewReady){preview.loadVideoById({videoId:id,startSeconds:Math.max(0,+kStartAt.value||0)});kStatus.textContent='Video cargado. Reproducilo y marcá el desafío en el momento exacto.'}}
+function markChallenge(){if(!previewReady){kStatus.textContent='Primero cargá el video.';return}kChallengeAt.value=(preview.getCurrentTime()||0).toFixed(1);kStatus.textContent='Desafío marcado en '+fmt(+kChallengeAt.value)}
+async function saveKaraoke(){let id=videoId(kUrl.value),item={id:kEditing||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),title:kTitle.value.trim(),artist:kArtist.value.trim(),category:kCategory.value.trim().toUpperCase(),url:kUrl.value.trim(),videoId:id,startAt:+kStartAt.value||0,challengeAt:+kChallengeAt.value||0};if(!item.title||!item.artist||!item.category||!id){alert('Completá título, artista, categoría y un enlace válido.');return}let i=kLibrary.findIndex(x=>x.id===item.id);if(i>=0)kLibrary[i]=item;else kLibrary.unshift(item);try{await saveKLibrary();cancelKEdit();renderKaraoke();kStatus.textContent='Karaoke guardado permanentemente.'}catch{kStatus.textContent='No se pudo guardar. Verificá que HITMANÍA esté iniciado con el archivo BAT.'}}
+function editK(id){let x=kLibrary.find(v=>v.id===id);if(!x)return;kEditing=id;kTitle.value=x.title||'';kArtist.value=x.artist||'';kCategory.value=x.category||'';kUrl.value=x.url||('https://www.youtube.com/watch?v='+x.videoId);kStartAt.value=x.startAt||0;kChallengeAt.value=x.challengeAt||0;kSaveBtn.textContent='💾 GUARDAR CAMBIOS';kCancelBtn.style.display='inline-block';showPanel('karaoke');loadPreview();scrollTo({top:0,behavior:'smooth'})}
+function cancelKEdit(){kEditing=null;kTitle.value='';kArtist.value='';kCategory.value='';kUrl.value='';kStartAt.value=0;kChallengeAt.value=30;kSaveBtn.textContent='＋ GUARDAR KARAOKE';kCancelBtn.style.display='none'}
+async function delK(id){if(!confirm('¿Eliminar este karaoke?'))return;kLibrary=kLibrary.filter(x=>x.id!==id);try{await saveKLibrary();renderKaraoke()}catch{kStatus.textContent='No se pudo eliminar.'}}
+function testK(id){let x=kLibrary.find(v=>v.id===id);if(!x)return;editK(id)}
+function renderKaraoke(){let q=(kSearch.value||'').toLowerCase(),list=kLibrary.filter(x=>(x.title+' '+x.artist+' '+x.category).toLowerCase().includes(q));kRows.innerHTML=list.map(x=>`<div class="songrow"><div><b>${esc(x.title)} <span class="badge">desafío ${fmt(x.challengeAt)}</span></b><div class="meta">${esc(x.artist)} · ${esc(x.category)} · comienza en ${fmt(x.startAt||0)}</div></div><div><button class="small open" onclick="testK('${x.id}')">Probar</button> <button class="small edit" onclick="editK('${x.id}')">Editar</button> <button class="small del" onclick="delK('${x.id}')">Borrar</button></div></div>`).join('')||'<p class="help">Todavía no hay karaokes guardados.</p>';let cs=[...new Set(kLibrary.map(x=>x.category))];kStats.textContent=`${kLibrary.length} karaokes · ${cs.length} categorías · guardados en karaoke-library.json`}
+function fmt(s){s=Math.max(0,+s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}function esc(x){return String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+const DEFAULT_CONFIG={
+  version:'10.1.0',
+  roundTime:30,
+  correctPoints:1,
+  errorPoints:-1,
+  team1:'Equipo 1',
+  team2:'Equipo 2',
+  showTimer:true,
+  sounds:true,
+  animations:true
+};
+let currentConfig={...DEFAULT_CONFIG};
+
+async function loadConfig(){
+  try{
+    const r=await fetch('/configuracion?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('load');
+    currentConfig={...DEFAULT_CONFIG,...await r.json()};
+  }catch{
+    currentConfig={...DEFAULT_CONFIG};
+    configStatus.textContent='No se pudo leer la configuración. Reiniciá HITMANÍA con el archivo BAT.';
+  }
+  cfgRoundTime.value=currentConfig.roundTime;
+  cfgCorrectPoints.value=currentConfig.correctPoints;
+  cfgErrorPoints.value=currentConfig.errorPoints;
+  cfgTeam1.value=currentConfig.team1;
+  cfgTeam2.value=currentConfig.team2;
+  cfgShowTimer.checked=!!currentConfig.showTimer;
+  cfgSounds.checked=!!currentConfig.sounds;
+  cfgAnimations.checked=!!currentConfig.animations;
+}
+
+async function saveConfig(){
+  const c={
+    version:'10.1.0',
+    roundTime:Math.max(5,Math.min(600,Number(cfgRoundTime.value)||30)),
+    correctPoints:Number(cfgCorrectPoints.value)||0,
+    errorPoints:Number(cfgErrorPoints.value)||0,
+    team1:cfgTeam1.value.trim()||'Equipo 1',
+    team2:cfgTeam2.value.trim()||'Equipo 2',
+    showTimer:cfgShowTimer.checked,
+    sounds:cfgSounds.checked,
+    animations:cfgAnimations.checked
+  };
+  try{
+    const r=await fetch('/configuracion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+    if(!r.ok)throw new Error('save');
+    currentConfig=c;
+    configStatus.textContent='Configuración guardada. Conductor y TV la usarán al volver a abrirlos.';
+  }catch{
+    configStatus.textContent='No se pudo guardar. Verificá que HITMANÍA esté iniciado con el archivo BAT.';
+  }
+}
+
+async function resetConfig(){
+  if(!confirm('¿Restablecer la configuración original?'))return;
+  currentConfig={...DEFAULT_CONFIG};
+  cfgRoundTime.value=currentConfig.roundTime;
+  cfgCorrectPoints.value=currentConfig.correctPoints;
+  cfgErrorPoints.value=currentConfig.errorPoints;
+  cfgTeam1.value=currentConfig.team1;
+  cfgTeam2.value=currentConfig.team2;
+  cfgShowTimer.checked=currentConfig.showTimer;
+  cfgSounds.checked=currentConfig.sounds;
+  cfgAnimations.checked=currentConfig.animations;
+  await saveConfig();
+  configStatus.textContent='Configuración restablecida y guardada.';
+}
+
+renderClassic();
+loadKLibrary();
+loadConfig();
+if(location.hash==='#karaoke')showPanel('karaoke');
+else if(location.hash==='#config')showPanel('config');
+  </script>
+ </body>
+</html>

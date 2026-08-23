@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>HITMANÍA — TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}:root{--purple:#8b4cff;--blue:#00a8ff;--panel:rgba(10,10,30,.86);--border:rgba(255,255,255,.14)}body{min-height:100vh;overflow:hidden;color:#fff;background:radial-gradient(circle at 20% 20%,rgba(82,31,180,.35),transparent 35%),radial-gradient(circle at 80% 80%,rgba(0,170,255,.25),transparent 35%),linear-gradient(135deg,#050510,#0c0c20 55%,#080814)}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px}.screen{min-height:100vh;width:100%;padding:24px;display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}.top-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}.mini-logo{font-size:30px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#b85cff,#00d4ff);-webkit-background-clip:text;color:transparent}.round-title{padding:12px 28px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);font-weight:900;letter-spacing:2px}.tv-status{justify-self:end;color:#aeb8e8;font-weight:800}.game-layout{display:grid;grid-template-columns:1fr minmax(350px,.82fr) 1fr;gap:18px;flex:1;align-items:stretch}.team-card,.center-panel{border:1px solid var(--border);border-radius:28px;background:var(--panel);backdrop-filter:blur(12px)}.team-card{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px;position:relative;overflow:hidden}.team-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(70px);opacity:.35}.team-one:before{background:var(--purple);top:-80px;left:-70px}.team-two:before{background:var(--blue);bottom:-80px;right:-70px}.team-label{position:relative;font-size:13px;color:#aeb8e8;letter-spacing:3px;font-weight:700}.team-name{position:relative;font-size:clamp(28px,4vw,48px);text-align:center;font-weight:900;margin:8px 0;word-break:break-word}.score{position:relative;font-size:clamp(100px,14vw,190px);line-height:1;font-weight:900;margin:20px 0;text-shadow:0 0 35px currentColor}.team-one .score{color:#b66cff}.team-two .score{color:#42c9ff}.center-panel{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}.category-label,.song-label,.timer-label{color:#aeb8e8;font-size:12px;letter-spacing:3px;font-weight:800}.category-name{font-size:clamp(20px,2.2vw,34px);font-weight:900;margin-top:8px}.song-display{width:100%;padding:26px 16px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}.hidden-answer{font-size:clamp(90px,11vw,150px);font-weight:900;line-height:1;background:linear-gradient(90deg,#b85cff,#00d4ff);-webkit-background-clip:text;color:transparent}.answer-title{font-size:clamp(30px,4vw,54px);font-weight:900}.answer-artist{font-size:clamp(18px,2vw,28px);color:#bcc7ff;margin-top:10px}.timer{font-size:clamp(72px,8vw,120px);font-weight:900;line-height:1;text-shadow:0 0 30px rgba(255,255,255,.25)}.timer.warning{color:#ffd166}.timer.danger{color:#ff4f75;animation:pulse .55s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}.bottom-message{text-align:center;padding:14px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#dce3ff;font-weight:800;letter-spacing:.5px}.fullscreen{position:fixed;right:18px;bottom:18px;padding:11px 15px;border:1px solid var(--border);border-radius:12px;background:rgba(10,10,30,.8);color:white;font-weight:800;cursor:pointer;z-index:5}@media(max-width:850px){.game-layout{grid-template-columns:1fr}.team-card{min-height:180px}.score{font-size:80px}.top-bar{grid-template-columns:1fr auto}.tv-status{display:none}}
+.roulette-overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;background:radial-gradient(circle,rgba(95,35,190,.36),rgba(3,3,14,.97) 62%);backdrop-filter:blur(10px)}.roulette-overlay.active{display:flex}.roulette-stage{position:relative;width:min(66vh,650px);aspect-ratio:1;display:grid;place-items:center}.roulette-wheel{width:100%;height:100%;border-radius:50%;border:9px solid rgba(255,255,255,.92);box-shadow:0 0 30px #8b4cff,0 0 100px rgba(0,168,255,.55),inset 0 0 45px rgba(0,0,0,.45);overflow:hidden;background:#111126;transform:rotate(0deg);transition:none}.roulette-wheel.spinning{transition:transform 5.8s cubic-bezier(.10,.72,.08,1)}.roulette-canvas{width:100%;height:100%;display:block;border-radius:50%}.roulette-pointer{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-top:60px solid #fff;filter:drop-shadow(0 0 18px #b85cff);z-index:4}.roulette-center{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:22px;background:radial-gradient(circle,#171735,#070714);border:5px solid rgba(255,255,255,.9);box-shadow:0 0 42px #8b4cff;z-index:3}.roulette-center small{display:block;color:#bfc9ff;letter-spacing:3px;font-weight:900;font-size:12px;margin-bottom:8px}.roulette-category-live{font-size:clamp(16px,2.1vw,28px);font-weight:1000;line-height:1.08;max-width:92%;overflow-wrap:anywhere;text-shadow:0 0 22px rgba(184,92,255,.9)}.roulette-title{font-size:clamp(30px,4.5vw,58px);font-weight:1000;letter-spacing:5px;background:linear-gradient(90deg,#b85cff,#00d4ff);-webkit-background-clip:text;color:transparent}.roulette-result{min-height:62px;font-size:clamp(28px,4vw,54px);font-weight:1000;opacity:0;transform:scale(.7)}.roulette-result.show{animation:resultPop .65s ease forwards}@keyframes resultPop{65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}.no-animations *{animation:none!important;transition:none!important}</style><link rel="stylesheet" href="tv-karaoke.css"></head><body><section class="screen"><header class="top-bar"><div class="mini-logo">HITMANÍA</div><div id="roundTitle" class="round-title">RONDA 1</div><div class="tv-status">PANTALLA DE JUEGO</div></header><main class="game-layout"><article class="team-card team-one"><div class="team-label">EQUIPO 1</div><h2 id="team1Name" class="team-name">Equipo 1</h2><div id="score1" class="score">0</div></article><section class="center-panel"><div><div class="category-label">CATEGORÍA</div><div id="categoryName" class="category-name">MÚSICA GENERAL</div></div><div class="song-display"><div class="song-label">CANCIÓN</div><div id="hiddenAnswer" class="hidden-answer">¿?</div><div id="answerTitle" class="answer-title" style="display:none"></div><div id="answerArtist" class="answer-artist" style="display:none"></div></div><div><div class="timer-label">TIEMPO</div><div id="timer" class="timer">30</div></div></section><article class="team-card team-two"><div class="team-label">EQUIPO 2</div><h2 id="team2Name" class="team-name">Equipo 2</h2><div id="score2" class="score">0</div></article></main><div id="bottomMessage" class="bottom-message">Esperando al conductor…</div></section><div id="rouletteOverlay" class="roulette-overlay"><div class="roulette-title">RULETA DE CATEGORÍAS</div><div class="roulette-stage"><div class="roulette-pointer"></div><div id="rouletteWheel" class="roulette-wheel"><canvas id="rouletteCanvas" class="roulette-canvas" width="900" height="900"></canvas></div><div class="roulette-center"><div><small>CATEGORÍA</small><div id="rouletteLiveCategory" class="roulette-category-live">PREPARANDO…</div></div></div></div><div id="rouletteResult" class="roulette-result"></div></div><button class="fullscreen" onclick="document.documentElement.requestFullscreen?.()">⛶ PANTALLA COMPLETA</button>
+<script>const DEFAULT_CONFIG={showTimer:true,animations:true};let tvConfig={...DEFAULT_CONFIG};async function loadTVConfig(){try{let r=await fetch('/configuracion?t='+Date.now(),{cache:'no-store'});if(r.ok)tvConfig={...DEFAULT_CONFIG,...await r.json()}}catch{}let tb=document.querySelector('.timer')?.parentElement;if(tb)tb.style.display=tvConfig.showTimer===false?'none':'';document.body.classList.toggle('no-animations',tvConfig.animations===false)}loadTVConfig();
+const KEY="hitmaniaTVState";
+const channel=("BroadcastChannel" in window)?new BroadcastChannel("hitmania-tv"):null;
+let last=0;
+let lastRouletteId=0;
+function applyState(s){
+  try{
+    if(!s)return;
+    last=s.updatedAt||Date.now();
+    team1Name.textContent=s.team1||"Equipo 1";
+    team2Name.textContent=s.team2||"Equipo 2";
+    score1.textContent=s.s1??0;
+    score2.textContent=s.s2??0;
+    roundTitle.textContent="RONDA "+(s.round||1);
+    categoryName.textContent=s.category||"MÚSICA GENERAL";
+    timer.textContent=s.time??30;
+    timer.className="timer"+((s.time??30)<=5?" danger":(s.time??30)<=10?" warning":"");
+    bottomMessage.textContent=s.message||"";
+    if(s.rouletteId && s.rouletteId!==lastRouletteId){ lastRouletteId=s.rouletteId; runRoulette(s.rouletteCategories||[],s.rouletteWinner||s.category||"MÚSICA GENERAL",s.rouletteTargetRotation||2160); }
+    if(s.revealed&&s.song){
+      hiddenAnswer.style.display="none";
+      answerTitle.style.display="block";
+      answerArtist.style.display="block";
+      answerTitle.textContent=s.song?.title||"";
+      answerArtist.textContent=s.song?.artist||"";
+    }else{
+      hiddenAnswer.style.display="block";
+      answerTitle.style.display="none";
+      answerArtist.style.display="none";
+    }
+  }catch(e){}
+}
+
+function drawRoulette(canvas,categories){
+  const ctx=canvas.getContext("2d"),size=canvas.width,center=size/2,radius=center-8,slice=Math.PI*2/categories.length;
+  const colors=["#7439ec","#057ee9","#b13bea","#00a8c9","#5f32cc","#116ce0","#c84399","#4328a3"];
+  ctx.clearRect(0,0,size,size);
+  categories.forEach((category,index)=>{
+    const start=-Math.PI/2+index*slice,end=start+slice,angle=start+slice/2;
+    ctx.beginPath();ctx.moveTo(center,center);ctx.arc(center,center,radius,start,end);ctx.closePath();
+    ctx.fillStyle=colors[index%colors.length];ctx.fill();ctx.strokeStyle="rgba(255,255,255,.68)";ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.translate(center,center);ctx.rotate(angle);ctx.translate(radius*.70,0);ctx.rotate(Math.PI/2);
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+    const fs=categories.length>=14?13:15;ctx.font=`900 ${fs}px Arial`;ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=6;
+    const words=category.split(" "),lines=[];let line="";const maxWidth=radius*.28;
+    words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});
+    if(line)lines.push(line);const shown=lines.slice(0,3),lh=fs*1.08;
+    shown.forEach((text,i)=>ctx.fillText(text,0,(i-(shown.length-1)/2)*lh));ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(center,center,radius*.17,0,Math.PI*2);ctx.fillStyle="#0b0b20";ctx.fill();ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=5;ctx.stroke();
+}
+function runRoulette(categories,winner,targetRotation){
+  if(!Array.isArray(categories)||!categories.length)categories=[winner];
+  drawRoulette(rouletteCanvas,categories);rouletteOverlay.classList.add("active");rouletteWheel.classList.remove("spinning");rouletteWheel.style.transform="rotate(0deg)";void rouletteWheel.offsetWidth;rouletteWheel.classList.add("spinning");rouletteWheel.style.transform=`rotate(${targetRotation}deg)`;rouletteResult.classList.remove("show");rouletteResult.textContent="";let i=0;const ticker=setInterval(()=>rouletteLiveCategory.textContent=categories[i++%categories.length],105);setTimeout(()=>{clearInterval(ticker);rouletteLiveCategory.textContent=winner;rouletteResult.textContent="✨ "+winner+" ✨";rouletteResult.classList.add("show")},5300);setTimeout(()=>{rouletteOverlay.classList.remove("active");rouletteWheel.classList.remove("spinning")},9500);
+}
+
+function paint(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(s && s.updatedAt!==last) applyState(s);
+  }catch(e){}
+}
+window.addEventListener("storage",paint);
+window.addEventListener("message",event=>{
+  if(event.origin!==location.origin)return;
+  if(event.data?.type==="HITMANIA_STATE")applyState(event.data.state);
+});
+if(channel)channel.onmessage=event=>applyState(event.data);
+setInterval(paint,300);
+async function pollServerState(){
+  try{
+    const response=await fetch("/estado?t="+Date.now(),{cache:"no-store"});
+    if(response.ok){
+      const state=await response.json();
+      if(state&&Object.keys(state).length)applyState(state);
+    }
+  }catch(e){}
+}
+setInterval(pollServerState,250);
+pollServerState();
+
+paint();
+try{window.opener?.postMessage({type:"HITMANIA_TV_READY"},location.origin)}catch(e){}
+</script><script src="tv-karaoke.js"></script></body></html>

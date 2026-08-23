@@ -1,0 +1,11 @@
+{
+    "version":  "10.3.0",
+    "roundTime":  50,
+    "correctPoints":  1,
+    "errorPoints":  -1,
+    "team1":  "Florencia",
+    "team2":  "farmeador de aura",
+    "showTimer":  true,
+    "sounds":  true,
+    "animations":  true
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   HITMANÍA — TV
+  </title>
+  <link href="tv-karaoke.css" rel="stylesheet"/>
+  <link href="tv-rocola.css" rel="stylesheet"/>
+  <link href="css/tv-v3.css" rel="stylesheet"/>
+</head>
+ <body>
+  <img id="stage" src="assets/img/hitmania-tv-bg.png" alt="">
+  <section class="screen">
+    <div class="disc-equalizer">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+   <header class="top-bar">
+    <div class="mini-logo">
+     HITMANÍA
+    </div>
+    <div class="round-title" id="roundTitle">
+     RONDA 1
+    </div>
+    <div class="tv-status">
+     PANTALLA DE JUEGO
+    </div>
+   </header>
+   <main class="game-layout">
+    <article class="team-card team-one">
+     <div class="team-label">
+      EQUIPO 1
+     </div>
+     <h2 class="team-name" id="team1Name">
+      Equipo 1
+     </h2>
+     <div class="score" id="score1">
+      0
+     </div>
+    </article>
+    <section class="center-panel">
+     <div>
+      <div class="category-label">
+       CATEGORÍA
+      </div>
+      <div class="category-name" id="categoryName">
+       MÚSICA GENERAL
+      </div>
+     </div>
+     <div class="song-display">
+      <div class="song-label" id="songLabel">
+    CANCIÓN / RESPUESTA
+      </div>
+      <div class="hidden-answer" id="hiddenAnswer">
+       ¿?
+      </div>
+      <div class="answer-title" id="answerTitle">
+      </div>
+      <div class="answer-artist" id="answerArtist">
+      </div>
+     </div>
+     <div>
+      <div class="timer-label">
+       TIEMPO
+      </div>
+      <div class="timer" id="timer">
+       30
+      </div>
+     </div>
+    </section>
+    <article class="team-card team-two">
+     <div class="team-label">
+      EQUIPO 2
+     </div>
+     <h2 class="team-name" id="team2Name">
+      Equipo 2
+     </h2>
+     <div class="score" id="score2">
+      0
+     </div>
+    </article>
+   </main>
+   <div class="bottom-message" id="bottomMessage">
+    Esperando al conductor…
+   </div>
+  </section>
+  <div id="newRouletteOverlay" style="position:fixed; inset:0; z-index:50; display:none; background:#020207;">
+  <iframe id="newRouletteFrame" src="ruleta-v7-1.html" style="width:100%; height:100%; border:0; display:block;"></iframe>
+</div>
+  <div class="roulette-overlay" id="rouletteOverlay">
+
+    <div class="category-selector">
+
+        <div class="selector-topline">
+            HITMANÍA PRESENTA
+        </div>
+
+        <div class="selector-title">
+            SORTEO DE CATEGORÍA
+        </div>
+
+        <div class="selector-machine">
+
+            <div class="selector-light selector-light-left"></div>
+            <div class="selector-light selector-light-right"></div>
+
+            <div class="selection-window"></div>
+
+            <div class="category-track" id="rouletteTrack"></div>
+
+            <div class="selector-fade selector-fade-top"></div>
+            <div class="selector-fade selector-fade-bottom"></div>
+
+            <div class="selector-pointer selector-pointer-left"></div>
+            <div class="selector-pointer selector-pointer-right"></div>
+
+        </div>
+
+        <div class="selector-status">
+            CATEGORÍA SELECCIONADA
+        </div>
+
+        <div class="roulette-result" id="rouletteResult"></div>
+
+        <div class="roulette-category-live" id="rouletteLiveCategory">
+            PREPARANDO...
+        </div>
+
+    </div>
+
+</div> 
+   ⛶ PANTALLA COMPLETA 
+  </button> 
+
+  <script src="tv-karaoke.js"></script>
+
+  <script src="tv-rocola.js"></script>
+
+  <link rel="stylesheet" href="tv-quien-soy.css">
+  <script src="tv-quien-soy.js"></script>
+
+  <script src="js/tv.js?v=ruleta71"></script>
+
+</body> 
+</html>

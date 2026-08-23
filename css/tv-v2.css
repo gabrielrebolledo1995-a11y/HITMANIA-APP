@@ -1,0 +1,592 @@
+@import url("tv.css");
+
+/* =========================================================
+   HITMANÍA TV V2 — ESCENARIO PREMIUM
+   ========================================================= */
+
+:root {
+    --hm-purple: #914dff;
+    --hm-purple-light: #c273ff;
+    --hm-blue: #00bfff;
+    --hm-dark: #050311;
+    --hm-panel: rgba(11, 8, 35, 0.92);
+    --hm-border: rgba(181, 121, 255, 0.48);
+}
+
+/* Fondo general de escenario */
+body {
+    background:
+        radial-gradient(circle at 50% 5%, rgba(161, 72, 255, 0.34), transparent 28%),
+        radial-gradient(circle at 14% 68%, rgba(111, 46, 255, 0.25), transparent 34%),
+        radial-gradient(circle at 86% 68%, rgba(0, 190, 255, 0.20), transparent 34%),
+        linear-gradient(180deg, #100520 0%, #070310 46%, #02030a 100%);
+}
+
+/* Textura de puntos y líneas de escenario */
+body::before {
+    background:
+        radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1.7px),
+        linear-gradient(90deg, transparent 49.7%, rgba(159,81,255,.08) 50%, transparent 50.3%);
+    background-size: 19px 19px, 150px 100%;
+    opacity: .28;
+}
+
+/* Haz de luces animadas */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -30% -10%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        conic-gradient(
+            from 235deg at 15% 0%,
+            transparent 0deg,
+            rgba(163, 72, 255, .16) 9deg,
+            transparent 20deg
+        ),
+        conic-gradient(
+            from 125deg at 85% 0%,
+            transparent 0deg,
+            rgba(0, 184, 255, .13) 9deg,
+            transparent 20deg
+        );
+    animation: hmStageLights 8s ease-in-out infinite alternate;
+}
+
+@keyframes hmStageLights {
+    from {
+        transform: translateX(-2%) rotate(-1deg);
+        opacity: .75;
+    }
+
+    to {
+        transform: translateX(2%) rotate(1deg);
+        opacity: 1;
+    }
+}
+
+.screen {
+    height: 100vh;
+    min-height: 0;
+    padding: 14px 22px 16px;
+    gap: 12px;
+    overflow: hidden;
+}
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.top-bar {
+    flex: 0 0 94px;
+    min-height: 94px;
+    padding: 12px 26px;
+    border: 2px solid rgba(165, 91, 255, .54);
+    border-radius: 27px;
+    background:
+        linear-gradient(180deg, rgba(29, 13, 66, .96), rgba(10, 7, 30, .92));
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.08) inset,
+        0 0 30px rgba(138,76,255,.26),
+        0 14px 38px rgba(0,0,0,.42);
+}
+
+.mini-logo {
+    font-size: clamp(34px, 3.25vw, 58px);
+    font-style: italic;
+    letter-spacing: 0;
+    line-height: .85;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d597ff 32%,
+        #9652ff 63%,
+        #5032c8 100%
+    );
+    -webkit-background-clip: text;
+    filter:
+        drop-shadow(0 2px 0 #36127d)
+        drop-shadow(0 0 16px rgba(190,107,255,.7));
+}
+
+.mini-logo::after {
+    content: "EL JUEGO MUSICAL";
+    display: block;
+    margin-top: 10px;
+    padding-left: 8px;
+    color: #fff;
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 7px;
+    -webkit-text-fill-color: #fff;
+    text-shadow: 0 0 12px var(--hm-purple);
+}
+
+.round-title {
+    position: relative;
+    padding: 15px 42px;
+    border: 2px solid rgba(174, 101, 255, .58);
+    font-size: clamp(19px, 1.9vw, 31px);
+    background:
+        linear-gradient(180deg, rgba(63, 25, 123, .88), rgba(17, 10, 48, .94));
+    box-shadow:
+        0 0 18px rgba(145,77,255,.32),
+        inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.tv-status {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d3ccf5;
+}
+
+/* =========================================================
+   DISTRIBUCIÓN PRINCIPAL
+   ========================================================= */
+
+.game-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(215px, .78fr)
+        minmax(540px, 1.72fr)
+        minmax(215px, .78fr);
+    grid-template-areas: "team1 center team2";
+    gap: 14px;
+    align-items: stretch;
+}
+
+.team-one {
+    grid-area: team1;
+}
+
+.team-two {
+    grid-area: team2;
+}
+
+.center-panel {
+    grid-area: center;
+}
+
+.team-card,
+.center-panel {
+    border: 2px solid var(--hm-border);
+    background:
+        linear-gradient(160deg, rgba(29, 16, 66, .95), rgba(5, 5, 23, .94));
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.13),
+        inset 0 -18px 45px rgba(0,0,0,.22),
+        0 0 24px rgba(141,76,255,.25),
+        0 18px 40px rgba(0,0,0,.4);
+}
+
+/* =========================================================
+   EQUIPOS Y PUNTOS
+   ========================================================= */
+
+.team-card {
+    min-height: 0;
+    border-radius: 28px;
+    padding: 22px 18px;
+    justify-content: center;
+}
+
+.team-card::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 21px;
+    border: 1px solid rgba(255,255,255,.075);
+    pointer-events: none;
+}
+
+.team-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #d3ccf6;
+}
+
+.team-name {
+    margin: 17px 0 6px;
+    font-size: clamp(25px, 2.65vw, 46px);
+    text-shadow: 0 0 18px rgba(255,255,255,.18);
+}
+
+.score {
+    min-width: 155px;
+    margin: 20px 0 0;
+    padding: 13px 25px;
+    border: 2px solid rgba(160, 83, 255, .48);
+    border-radius: 30px;
+    background:
+        linear-gradient(180deg, rgba(10, 7, 32, .94), rgba(20, 10, 54, .80));
+    font-size: clamp(92px, 10vw, 160px);
+    box-shadow:
+        inset 0 2px 0 rgba(255,255,255,.08),
+        0 0 26px rgba(144,72,255,.27);
+}
+
+.team-one .score {
+    color: #c071ff;
+}
+
+.team-two .score {
+    color: #52d5ff;
+}
+
+/* =========================================================
+   PANEL CENTRAL
+   ========================================================= */
+
+.center-panel {
+    position: relative;
+    min-height: 0;
+    padding: 20px 24px;
+    border-radius: 31px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+}
+
+/* Resplandor detrás del disco */
+.center-panel::before {
+    width: 620px;
+    height: 620px;
+    left: 42%;
+    top: 60%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(157, 77, 255, .31),
+            rgba(33, 122, 255, .11) 38%,
+            transparent 67%
+        );
+    filter: blur(16px);
+}
+
+/* Líneas diagonales de energía */
+.center-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .28;
+    background:
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(185, 94, 255, .17) 20.4%,
+            transparent 21%
+        ),
+        linear-gradient(
+            65deg,
+            transparent 75%,
+            rgba(0, 190, 255, .13) 75.4%,
+            transparent 76%
+        );
+}
+
+.category-label,
+.category-name {
+    grid-column: 1;
+}
+
+.category-label {
+    align-self: end;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.category-name {
+    align-self: start;
+    margin: 7px 0 12px;
+    font-size: clamp(36px, 4.1vw, 70px);
+    background:
+        linear-gradient(180deg, #ffffff 3%, #d699ff 38%, #9252ff 76%);
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px rgba(151,78,255,.48));
+    animation: hmCategoryGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes hmCategoryGlow {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(151,78,255,.38));
+    }
+
+    to {
+        transform: scale(1.018);
+        filter: drop-shadow(0 0 27px rgba(0,191,255,.38));
+    }
+}
+
+.song-display {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 14px 18px 45px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(185, 115, 255, .27);
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(131,60,255,.22), transparent 45%),
+        linear-gradient(180deg, rgba(15,10,45,.78), rgba(5,5,20,.78));
+}
+
+/* =========================================================
+   DISCO DE VINILO CENTRAL
+   ========================================================= */
+
+.hidden-answer {
+    position: relative;
+    width: min(30vh, 280px);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    font-size: 0;
+    color: transparent;
+    background:
+        radial-gradient(circle at 38% 34%, rgba(255,255,255,.22), transparent 7%),
+        radial-gradient(circle at center, transparent 0 15%, #a85cff 15.5% 25%, transparent 25.5%),
+        repeating-radial-gradient(
+            circle,
+            #252342 0 3px,
+            #090915 4px 9px
+        );
+    border: 6px solid #8c4cff;
+    box-shadow:
+        0 0 0 3px rgba(255,255,255,.13),
+        0 0 28px #8a4cff,
+        0 0 70px rgba(0,191,255,.39),
+        inset 0 0 34px rgba(255,255,255,.10);
+    animation: hmVinylFloat 2.1s ease-in-out infinite alternate;
+}
+
+/* Etiqueta central */
+.hidden-answer::before {
+    content: "";
+    position: absolute;
+    inset: 35%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #ffffff 0 4%, transparent 5%),
+        linear-gradient(135deg, #c06cff, #4825c9 53%, #00bbff);
+    box-shadow:
+        0 0 21px rgba(170,92,255,.85),
+        inset 0 1px 5px rgba(255,255,255,.4);
+}
+
+/* Play perfectamente centrado */
+.hidden-answer::after {
+    content: "";
+    position: absolute;
+    left: 52%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    border-top: 27px solid transparent;
+    border-bottom: 27px solid transparent;
+    border-left: 43px solid white;
+    filter:
+        drop-shadow(0 0 7px rgba(255,255,255,.95))
+        drop-shadow(0 0 16px #8b4cff);
+}
+
+@keyframes hmVinylFloat {
+    from {
+        transform: translateY(5px) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-6px) rotate(2deg);
+    }
+}
+
+/* Ecualizador falso pero animado */
+.song-display::after {
+    content: "▂ ▆ ▃ ▇ ▄ ▅ ▂ ▇ ▃ ▆ ▄ ▇ ▂ ▅ ▃";
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    width: 94%;
+    transform: translateX(-50%);
+    color: #a359ff;
+    text-align: center;
+    font-size: clamp(17px, 1.85vw, 31px);
+    letter-spacing: 4px;
+    line-height: 1;
+    opacity: .8;
+    text-shadow:
+        0 0 10px #8d4cff,
+        0 0 21px #00bfff;
+    animation: hmEqualizer 1s ease-in-out infinite alternate;
+}
+
+@keyframes hmEqualizer {
+    from {
+        transform: translateX(-50%) scaleY(.72);
+        opacity: .55;
+    }
+
+    to {
+        transform: translateX(-50%) scaleY(1.18);
+        opacity: .95;
+    }
+}
+
+/* Cuando se revela la respuesta */
+.answer-title {
+    font-size: clamp(36px, 4.6vw, 72px);
+    text-transform: uppercase;
+    background:
+        linear-gradient(180deg, #fff, #d29cff 45%, #8144ed);
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 17px rgba(161,81,255,.55));
+}
+
+.answer-artist {
+    font-size: clamp(20px, 2.2vw, 34px);
+    color: #ded5ff;
+}
+
+/* =========================================================
+   CRONÓMETRO
+   ========================================================= */
+
+.timer-label {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+}
+
+.timer {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-width: 150px;
+    margin-top: 9px;
+    padding: 14px 15px;
+    border: 2px solid rgba(155,84,255,.55);
+    border-radius: 29px;
+    background:
+        linear-gradient(180deg, rgba(19,12,53,.97), rgba(7,5,24,.94));
+    font-size: clamp(75px, 7.2vw, 121px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.10),
+        0 0 30px rgba(145,76,255,.27);
+}
+
+/* =========================================================
+   PIE
+   ========================================================= */
+
+.bottom-message {
+    flex: 0 0 48px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 2px solid rgba(153,82,255,.38);
+    border-radius: 18px;
+    background:
+        linear-gradient(90deg, rgba(44,18,91,.88), rgba(9,7,31,.88), rgba(23,44,89,.82));
+    font-size: clamp(13px, 1.15vw, 18px);
+    box-shadow:
+        0 0 22px rgba(132,67,255,.17),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Ruleta sobre el mismo escenario */
+.roulette-overlay {
+    background:
+        radial-gradient(circle, rgba(88,33,175,.46), rgba(2,2,13,.95) 63%);
+    backdrop-filter: blur(14px);
+}
+
+.roulette-overlay.active {
+    display: flex;
+    animation: hmRouletteIn .35s ease both;
+}
+
+@keyframes hmRouletteIn {
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* TV de menor resolución */
+@media (max-width: 1050px) {
+    .screen {
+        padding: 10px;
+    }
+
+    .game-layout {
+        grid-template-columns:
+            minmax(175px, .65fr)
+            minmax(455px, 1.6fr)
+            minmax(175px, .65fr);
+        gap: 9px;
+    }
+
+    .center-panel {
+        grid-template-columns: minmax(0, 1fr) 145px;
+        padding: 14px;
+    }
+
+    .top-bar {
+        min-height: 80px;
+        flex-basis: 80px;
+    }
+}
+
+/* SUPERPONER LA INTERFAZ SOBRE LA IMAGEN DE FONDO */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #02020b;
+}
+
+#stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: contain;
+    display: block;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+}

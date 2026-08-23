@@ -1,0 +1,476 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        system-ui,
+        Arial,
+        sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #342067,
+            #100b23 55%,
+            #080611
+        );
+}
+
+
+.rocolaApp {
+    width: min(1200px, 94%);
+    margin: auto;
+    padding: 32px 0 60px;
+}
+
+
+/* =========================
+   CABECERA
+========================= */
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+
+.brand {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    color: #bfa8ff;
+}
+
+
+h1 {
+    margin: 4px 0 0;
+
+    font-size: 36px;
+}
+
+
+.roundInfo {
+    color: #c9c1df;
+    font-weight: 700;
+}
+
+
+/* =========================
+   JUEGO
+========================= */
+
+.gameArea {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 220px;
+
+    gap: 25px;
+}
+
+
+.machine {
+    padding: 35px;
+
+    border: 1px solid
+        rgba(255,255,255,.12);
+
+    border-radius: 28px;
+
+    background:
+        rgba(15,10,35,.72);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.35);
+}
+
+
+.machineTitle {
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #bfa8ff;
+
+    margin-bottom: 20px;
+}
+
+
+.slotWindow {
+    min-height: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    border:
+        2px solid
+        rgba(177,132,255,.35);
+
+    background:
+        linear-gradient(
+            180deg,
+            #090611,
+            #1a1033,
+            #090611
+        );
+
+    box-shadow:
+        inset 0 0 60px
+        rgba(129,71,255,.18),
+        0 0 40px
+        rgba(129,71,255,.12);
+}
+
+
+.slotWord {
+    padding: 20px;
+
+    text-align: center;
+
+    font-size:
+        clamp(45px, 7vw, 90px);
+
+    font-weight: 1000;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 35px
+        rgba(190,150,255,.55);
+}
+
+
+.slotWord.spinning {
+    filter: blur(2px);
+}
+
+
+.slotWord.selected {
+    animation:
+        winnerPop .7s
+        cubic-bezier(.2,.8,.2,1.3);
+}
+
+
+.instruction {
+    min-height: 35px;
+
+    margin-top: 24px;
+
+    text-align: center;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    color: #d8d1e8;
+}
+
+
+/* =========================
+   RELOJ
+========================= */
+
+.timerBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 28px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    background:
+        rgba(15,10,35,.72);
+}
+
+
+.timerLabel {
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    color: #aaa0c4;
+}
+
+
+.timer {
+    margin-top: 10px;
+
+    font-size: 90px;
+    font-weight: 1000;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+.timer.danger {
+    animation:
+        dangerPulse .55s
+        infinite alternate;
+}
+
+
+/* =========================
+   CONTROLES
+========================= */
+
+.controls {
+    display: grid;
+
+    grid-template-columns:
+        1.3fr 1fr 1fr;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+
+.btn {
+    min-height: 64px;
+
+    border: 0;
+    border-radius: 16px;
+
+    font-size: 17px;
+    font-weight: 1000;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        opacity .15s ease;
+}
+
+
+.btn:hover:not(:disabled) {
+    transform:
+        translateY(-2px);
+}
+
+
+.btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+
+.spin {
+    background:
+        linear-gradient(
+            135deg,
+            #7655ff,
+            #a44dff
+        );
+}
+
+
+.correct {
+    background:
+        linear-gradient(
+            135deg,
+            #16a765,
+            #1bc97c
+        );
+}
+
+
+.wrong {
+    background:
+        linear-gradient(
+            135deg,
+            #bd334d,
+            #ef4562
+        );
+}
+
+
+/* =========================
+   HISTORIAL
+========================= */
+
+.historyBox {
+    margin-top: 25px;
+
+    padding: 24px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(15,10,35,.55);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+}
+
+
+.historyTitle {
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    color: #aaa0c4;
+}
+
+
+.history {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    color: #aaa0c4;
+}
+
+
+.history span {
+    padding: 8px 12px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(139,91,255,.15);
+
+    color: #d8caff;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes winnerPop {
+
+    0% {
+        transform: scale(.7);
+        opacity: .4;
+    }
+
+    60% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+@keyframes dangerPulse {
+
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.12);
+        opacity: .55;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:750px) {
+
+    .topBar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .gameArea {
+        grid-template-columns: 1fr;
+    }
+
+    .timerBox {
+        min-height: 160px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+}
+.tv {
+    background:
+        linear-gradient(
+            135deg,
+            #2467d9,
+            #299cff
+        );
+}
+.backGameBtn {
+    background: #16a34a;
+    color: white;
+}
+.scoreControls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.scoreMini {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.scoreMini.minus {
+    background: #b91c1c;
+}
+
+.scoreMini.plus {
+    background: #16a34a;
+}
+
+.scoreMini:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.scoreMini:active {
+    transform: translateY(0);
+}

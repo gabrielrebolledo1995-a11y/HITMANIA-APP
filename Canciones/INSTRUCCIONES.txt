@@ -1,0 +1,6 @@
+Copiá aquí pares de archivos con exactamente el mismo nombre:
+
+Artista - Canción.mp3
+Artista - Canción.lrc
+
+Podés organizarlos dentro de las subcarpetas o crear categorías nuevas.

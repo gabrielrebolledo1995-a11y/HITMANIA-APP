@@ -1,0 +1,878 @@
+/* =========================================================
+   HITMANÍA TV V3
+   Superpone los datos dinámicos sobre hitmania-tv-bg.png
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #02020a;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* IMAGEN COMPLETA, SIN RECORTAR */
+#stage {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+
+    width: min(100vw, 177.7778vh);
+    height: min(100vh, 56.25vw);
+
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* CAPA HTML EXACTAMENTE DEL MISMO TAMAÑO QUE LA IMAGEN */
+.screen {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+
+    width: min(100vw, 177.7778vh) !important;
+    height: min(100vh, 56.25vw) !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    z-index: 10 !important;
+    display: block !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+}
+
+/* OCULTAMOS LAS CAJAS DEL DISEÑO VIEJO */
+.top-bar,
+.game-layout,
+.team-card,
+.center-panel,
+.song-display,
+.bottom-message {
+    position: static;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* OCULTAMOS TEXTOS QUE YA ESTÁN IMPRESOS EN LA IMAGEN */
+.mini-logo,
+.round-title,
+.tv-status,
+.team-label,
+.category-label,
+.song-label,
+.timer-label,
+.bottom-message {
+    display: none !important;
+}
+
+/* QUITAMOS EFECTOS DEL CSS VIEJO */
+.team-card::before,
+.team-card::after,
+.center-panel::before,
+.center-panel::after,
+.song-display::before,
+.song-display::after,
+.screen::before,
+.screen::after {
+    display: none !important;
+}
+
+/* LOS CONTENEDORES NO CONTROLAN LA POSICIÓN */
+.game-layout,
+.team-card,
+.center-panel,
+.song-display {
+    display: contents !important;
+}
+
+/* =========================================================
+   NOMBRES DE LOS EQUIPOS
+   ========================================================= */
+
+.team-name {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    margin: 0 !important;
+    padding: 0 10px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 16%;
+    height: 8%;
+
+    color: #ffffff;
+    background: transparent !important;
+
+    font-size: clamp(16px, 1.8vw, 34px);
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 7px rgba(255, 255, 255, .7),
+        0 0 15px rgba(145, 77, 255, .65);
+}
+
+#team1Name {
+    left: 7.5%;
+    top: 35%;
+}
+
+#team2Name {
+    left: 76.5%;
+    top: 35%;
+}
+
+/* =========================================================
+   PUNTAJES
+   ========================================================= */
+
+.score {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    width: 13%;
+    height: 24%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: clamp(85px, 10vw, 170px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+#score1 {
+    left: 9.1%;
+    top: 53.2%;
+
+    color: #d96bff;
+
+    text-shadow:
+        0 0 10px #ffb3ff,
+        0 0 25px #c04dff,
+        0 0 45px #8f2cff;
+}
+
+#score2 {
+    left: 80.2%;
+    top: 53.2%;
+
+    color: #3fd5ff;
+
+    text-shadow:
+        0 0 10px #9feeff,
+        0 0 25px #4dcfff,
+        0 0 45px #00aaff;
+}
+
+/* =========================================================
+   CATEGORÍA
+   ========================================================= */
+
+#categoryName {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 30.1%;
+    top: 20%;
+    width: 31.3%;
+    height: 9.5%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 18px !important;
+
+    font-size: clamp(17px, 1.7vw, 31px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    background: linear-gradient(
+        90deg,
+        #d76cff 0%,
+        #a96dff 30%,
+        #7798ff 65%,
+        #39d5ff 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+
+    filter: brightness(1.25);
+    text-shadow: none !important;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   CRONÓMETRO
+   ========================================================= */
+
+#timer {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 64.8%;
+    top: 20.5%;
+    width: 8.7%;
+    height: 14.7%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+
+    color: #ffffff;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: clamp(48px, 5.5vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #8b4cff,
+        0 0 30px #00bfff;
+}
+
+#timer.warning {
+    color: #ffd166;
+}
+
+#timer.danger {
+    color: #ff4f75;
+}
+
+/* =========================================================
+   RESPUESTA
+   ========================================================= */
+
+.hidden-answer {
+    display: none !important;
+}
+
+.answer-title {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 30.3%;
+    bottom: 5.5%;
+    top: auto;
+    width: 39.4%;
+    height: 4%;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 15px !important;
+
+    color: #ffffff;
+    background: transparent !important;
+
+    font-size: clamp(17px, 1.65vw, 30px);
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+
+    text-shadow:
+        0 0 7px rgba(255,255,255,.55),
+        0 0 15px rgba(185,91,255,.5);
+}
+
+.answer-artist {
+    visibility: visible !important;
+    position: absolute !important;
+    z-index: 20;
+
+    left: 30.3%;
+    bottom: 3%;
+    top: auto;
+    width: 39.4%;
+    height: 3%;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 15px !important;
+
+    color: #67dcff;
+    background: transparent !important;
+
+    font-size: clamp(12px, 1.1vw, 20px);
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+
+    text-shadow:
+        0 0 8px rgba(57,213,255,.55);
+}
+
+/* =========================================================
+   RULETA HITMANIA - ESTILO PREMIUM
+   Solo apariencia. No modifica el funcionamiento.
+   ========================================================= */
+
+.roulette-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100 !important;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 50% 46%,
+            rgba(104, 39, 190, .42) 0%,
+            rgba(21, 10, 53, .86) 42%,
+            rgba(2, 2, 13, .98) 76%
+        );
+
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+/* Luces ambientales */
+.roulette-overlay::before,
+.roulette-overlay::after {
+    content: "";
+    position: absolute;
+    width: 38vw;
+    height: 38vw;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .25;
+    pointer-events: none;
+}
+
+.roulette-overlay::before {
+    left: -14vw;
+    top: -14vw;
+    background: #9b4dff;
+}
+
+.roulette-overlay::after {
+    right: -14vw;
+    bottom: -14vw;
+    background: #00bfff;
+}
+
+.roulette-overlay.active {
+    display: flex !important;
+}
+
+/* Mantiene exactamente el tamaño actual */
+.roulette-stage {
+    position: relative;
+    width: min(66vh, 650px);
+    aspect-ratio: 1;
+
+    display: grid;
+    place-items: center;
+
+    filter:
+        drop-shadow(0 20px 26px rgba(0, 0, 0, .62))
+        drop-shadow(0 0 28px rgba(139, 76, 255, .35));
+}
+
+/* Aro exterior metálico/neón */
+.roulette-stage::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    z-index: 0;
+
+    background:
+        conic-gradient(
+            from 25deg,
+            #ffffff,
+            #8058ff,
+            #27d9ff,
+            #ffffff,
+            #d55cff,
+            #6e61ff,
+            #ffffff
+        );
+
+    box-shadow:
+        0 0 18px rgba(255, 255, 255, .52),
+        0 0 42px rgba(142, 69, 255, .72),
+        0 0 85px rgba(0, 190, 255, .36);
+
+    animation: rouletteHalo 3.2s ease-in-out infinite;
+}
+
+/* Parte oscura interior del aro */
+.roulette-stage::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    z-index: 1;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 70%,
+            rgba(5, 4, 22, .96) 72%
+        );
+
+    pointer-events: none;
+}
+
+.roulette-wheel {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, .82);
+    overflow: hidden;
+
+    background: #101024;
+
+    box-shadow:
+        inset 0 0 0 5px rgba(10, 6, 28, .88),
+        inset 0 0 28px rgba(255, 255, 255, .16),
+        0 0 22px rgba(173, 91, 255, .72),
+        0 0 62px rgba(0, 184, 255, .30);
+}
+
+/* Reflejo de cristal sobre la rueda */
+.roulette-wheel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .20) 0%,
+            rgba(255, 255, 255, .04) 30%,
+            transparent 47%,
+            rgba(0, 0, 0, .16) 76%,
+            rgba(0, 0, 0, .30) 100%
+        );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.roulette-wheel.spinning {
+    transition: transform 5.8s cubic-bezier(.10, .72, .08, 1);
+}
+
+.roulette-wheel.spinning + .roulette-center {
+    box-shadow:
+        0 0 24px rgba(255,255,255,.72),
+        0 0 58px rgba(183, 78, 255, .95),
+        0 0 90px rgba(0, 191, 255, .48);
+}
+
+.roulette-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+}
+
+/* Flecha estilo cristal */
+.roulette-pointer {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+
+    width: 58px;
+    height: 76px;
+
+    border: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #d9c2ff 32%,
+            #8a62ff 62%,
+            #39d8ff 100%
+        );
+
+    clip-path: polygon(50% 100%, 0 18%, 24% 0, 76% 0, 100% 18%);
+
+    filter:
+        drop-shadow(0 0 7px #ffffff)
+        drop-shadow(0 0 16px #aa5cff)
+        drop-shadow(0 8px 10px rgba(0, 0, 0, .68));
+}
+
+/* Brillo de la flecha */
+.roulette-pointer::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    top: 8%;
+    width: 28%;
+    height: 42%;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.75);
+    filter: blur(4px);
+}
+
+/* Centro de la ruleta */
+.roulette-center {
+    position: absolute;
+    z-index: 6;
+
+    width: 34%;
+    aspect-ratio: 1;
+
+    display: grid;
+    place-items: center;
+
+    padding: 22px;
+    border-radius: 50%;
+
+    border: 5px solid rgba(255,255,255,.90);
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 38% 30%,
+            #393764 0%,
+            #17152f 38%,
+            #070711 78%
+        );
+
+    box-shadow:
+        inset 0 0 22px rgba(255,255,255,.14),
+        0 0 24px rgba(255,255,255,.45),
+        0 0 48px rgba(142,70,255,.85),
+        0 0 75px rgba(0,181,255,.30);
+
+    overflow: hidden;
+}
+
+/* Reflejo del centro */
+.roulette-center::before {
+    content: "";
+    position: absolute;
+    left: 13%;
+    top: 9%;
+    width: 64%;
+    height: 34%;
+
+    border-radius: 50%;
+    transform: rotate(-14deg);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.24),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+.roulette-center small {
+    color: #bfc3ee;
+    font-size: clamp(9px, .8vw, 13px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.roulette-category-live {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 7px;
+
+    color: #ffffff;
+    font-size: clamp(15px, 1.7vw, 26px);
+    font-weight: 900;
+    line-height: 1.08;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 7px rgba(255,255,255,.78),
+        0 0 15px rgba(180,88,255,.82),
+        0 0 25px rgba(0,191,255,.42);
+}
+
+/* Titulo superior */
+.roulette-title {
+    position: relative;
+    z-index: 5;
+
+    color: #ffffff;
+    font-size: clamp(25px, 3.3vw, 46px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.68),
+        0 0 18px #8b4cff,
+        0 0 34px rgba(0,191,255,.65);
+}
+
+/* Resultado en una capsula */
+.roulette-result {
+    position: relative;
+    z-index: 5;
+
+    min-width: min(560px, 75vw);
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 40px;
+
+    border: 2px solid rgba(194, 132, 255, .72);
+    border-radius: 999px;
+
+    color: #ffffff;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(63, 28, 124, .94),
+            rgba(13, 10, 39, .96)
+        );
+
+    font-size: clamp(22px, 3vw, 42px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        0 0 20px rgba(155, 77, 255, .62),
+        0 0 42px rgba(0, 184, 255, .22);
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.65),
+        0 0 18px rgba(178,77,255,.85);
+}
+
+.roulette-result:empty {
+    visibility: hidden;
+}
+
+/* Respiracion muy suave del aro */
+@keyframes rouletteHalo {
+    0%,
+    100% {
+        filter: brightness(.84);
+        opacity: .82;
+    }
+
+    50% {
+        filter: brightness(1.2);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   PANTALLA COMPLETA
+   ========================================================= */
+
+.fullscreen {
+    position: fixed;
+    right: 15px;
+    bottom: 12px;
+    z-index: 200;
+
+    padding: 10px 14px;
+
+    color: #ffffff;
+    background: rgba(5, 5, 25, .78);
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =========================================
+   AJUSTE FINAL DE POSICIONES
+========================================= */
+
+/* Nombres de los equipos */
+#team1Name {
+    left: 3.7% !important;
+    top: 32.5% !important;
+    width: 16% !important;
+}
+
+#team2Name {
+    left: 80.3% !important;
+    top: 32.5% !important;
+    width: 16% !important;
+}
+
+/* Puntajes */
+#score1 {
+    left: 5.2% !important;
+    top: 51.8% !important;
+    width: 13% !important;
+}
+
+#score2 {
+    left: 81.8% !important;
+    top: 51.8% !important;
+    width: 13% !important;
+}
+
+/* Categoría */
+#categoryName {
+    left: 29.2% !important;
+    top: 24% !important;
+    width: 32.4% !important;
+    height: 8% !important;
+
+    font-size: clamp(17px, 1.65vw, 30px) !important;
+}
+
+/* Cronómetro */
+#timer {
+    left: 66% !important;
+    top: 21.2% !important;
+    width: 8.8% !important;
+    height: 13.8% !important;
+}
+/* ECUALIZADOR EN EL CENTRO DEL DISCO */
+
+.disc-equalizer {
+    position: absolute;
+    left: 50%;
+    top: 58.9%;
+    transform: translate(-50%, -50%);
+
+    width: 7%;
+    height: 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+.disc-equalizer span {
+    width: 12%;
+    height: 35%;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #d85cff 45%,
+        #26cfff
+    );
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,.8),
+        0 0 14px rgba(184,92,255,.8),
+        0 0 20px rgba(0,191,255,.55);
+
+    animation: equalizerMove .8s ease-in-out infinite alternate;
+}
+
+.disc-equalizer span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.disc-equalizer span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.disc-equalizer span:nth-child(4) {
+    animation-delay: .1s;
+}
+
+.disc-equalizer span:nth-child(5) {
+    animation-delay: .25s;
+}
+
+@keyframes equalizerMove {
+    from {
+        height: 22%;
+    }
+
+    to {
+        height: 85%;
+    }
+}

@@ -1,0 +1,1028 @@
+[
+    {
+        "id":  "cc9099fc-859b-4ebc-b0af-c3bd8773301a",
+        "title":  "te voy amar",
+        "artist":  "axcel",
+        "category":  "BALADAS",
+        "url":  "https://www.youtube.com/watch?v=KZh60U1PqSE",
+        "videoId":  "KZh60U1PqSE",
+        "startAt":  60,
+        "challengeAt":  76.8
+    },
+    {
+    "id": "a1010001-0001-4000-8000-000000000001",
+    "title": "Matador",
+    "artist": "Los Fabulosos Cadillacs",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=pjPA7CXutDw",
+    "videoId": "pjPA7CXutDw",
+    "startAt": 77,
+    "challengeAt": 87
+},
+{
+    "id": "a1010002-0002-4000-8000-000000000002",
+    "title": "Torero",
+    "artist": "Chayanne",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=GuZzuQvv7uc",
+    "videoId": "GuZzuQvv7uc",
+    "startAt": 20,
+    "challengeAt": 32
+},
+{
+    "id": "a1010003-0003-4000-8000-000000000003",
+    "title": "Color Esperanza",
+    "artist": "Diego Torres",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=2Hay0xlAEwI",
+    "videoId": "2Hay0xlAEwI",
+    "startAt": 1,
+    "challengeAt": 15
+},
+
+{
+    "id": "7eb609f6-1581-4cd8-910a-b1718ce5e7e9",
+    "title": "Persiana americana",
+    "artist": "Soda Stereo",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=LalPz4lIZYk",
+    "videoId": "LalPz4lIZYk",
+    "startAt": 98,
+    "challengeAt": 108
+},
+{
+    "id": "d1cf81af-c390-4660-9b26-f0bf71fe542c",
+    "title": "Lamento boliviano",
+    "artist": "Enanitos Verdes",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=hReAuaAuJOE",
+    "videoId": "hReAuaAuJOE",
+    "startAt": 154,
+    "challengeAt": 165
+},
+{
+    "id": "9660d211-d0a5-4510-94fb-2642aa45eb3b",
+    "title": "Flaca",
+    "artist": "Andrés Calamaro",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=UCF9oHXhDMU",
+    "videoId": "UCF9oHXhDMU",
+    "startAt": 11,
+    "challengeAt": 27
+},
+{
+    "id": "f2a09c87-bd96-4323-8822-79dd899b4478",
+    "title": "Loco (Tu forma de ser)",
+    "artist": "Los Auténticos Decadentes",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=pHPTDX_vS-4",
+    "videoId": "pHPTDX_vS-4",
+    "startAt": 34,
+    "challengeAt": 52
+},
+
+{
+    "id": "cc26f975-8867-464e-bf68-137ad4ebc367",
+    "title": "Auto rojo",
+    "artist": "Vilma Palma e Vampiros",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=DqKXK8A_Lr0",
+    "videoId": "DqKXK8A_Lr0",
+    "startAt": 24,
+    "challengeAt": 36
+},
+{
+    "id": "d4a5b528-6703-4024-871d-830cd427143c",
+    "title": "Sin documentos",
+    "artist": "Los Rodríguez",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=BUKHMGiW_rY",
+    "videoId": "BUKHMGiW_rY",
+    "startAt": 30,
+    "challengeAt": 42
+},
+{
+    "id": "35e860d5-1069-4096-83d9-49c386407faf",
+    "title": "Mil horas",
+    "artist": "Los Abuelos de la Nada",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=g-_ye8uh7m4",
+    "videoId": "g-_ye8uh7m4",
+    "startAt": 30,
+    "challengeAt": 50
+},
+{
+    "id": "3803916e-78d8-44e2-92a9-6a70812c7a84",
+    "title": "Obsesión",
+    "artist": "Miguel Mateos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=Ch-tXdcjR2w",
+    "videoId": "Ch-tXdcjR2w",
+    "startAt": 29,
+    "challengeAt": 49
+},
+{
+    "id": "fd6cf561-7519-4d44-8af4-1c549ba46bbd",
+    "title": "Don",
+    "artist": "Miranda!",
+    "category": "POP LATINO",
+    "url": "https://www.youtube.com/watch?v=eap0G9ldKc0",
+    "videoId": "eap0G9ldKc0",
+    "startAt": 7,
+    "challengeAt": 17
+},
+{
+    "id": "2f97e676-5f76-4613-986c-66d79a976f6a",
+    "title": "Perfecta",
+    "artist": "Miranda!",
+    "category": "POP LATINO",
+    "url": "https://www.youtube.com/watch?v=x432t2voAXw",
+    "videoId": "x432t2voAXw",
+    "startAt": 26,
+    "challengeAt": 46
+},
+{
+    "id": "bfc60b9e-956a-49f5-9c15-64ac90a4da11",
+    "title": "Soy cordobés",
+    "artist": "Rodrigo",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=EZaO0mgpy6I",
+    "videoId": "EZaO0mgpy6I",
+    "startAt": 56,
+    "challengeAt": 72
+},
+{
+    "id": "d34c8417-275c-4efa-8032-6ffcf38d0964",
+    "title": "Lo mejor del amor",
+    "artist": "Rodrigo",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=gfPmhcIIi90",
+    "videoId": "gfPmhcIIi90",
+    "startAt": 52,
+    "challengeAt": 67
+},
+{
+    "id": "b424b836-e8e2-432f-a5b5-3856eafb4a1d",
+    "title": "Nunca me faltes",
+    "artist": "Antonio Ríos",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=Du1UJyRwmts",
+    "videoId": "Du1UJyRwmts",
+    "startAt": 26,
+    "challengeAt": 36
+},
+{
+    "id": "bf3a6df3-d58a-4d50-88d0-4aeda1d222bb",
+    "title": "Loquita",
+    "artist": "Márama",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=2wsk_UsKgi4",
+    "videoId": "2wsk_UsKgi4",
+    "startAt": 25,
+    "challengeAt": 35
+},
+{
+    "id": "43085c32-ef2a-4c4f-aaa3-a640b96a5192",
+    "title": "Locuras contigo",
+    "artist": "Rombai",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=_g4wxxyqnT4",
+    "videoId": "_g4wxxyqnT4",
+    "startAt": 13,
+    "challengeAt": 26
+},
+{
+    "id": "c8fd67b9-780e-4044-b32b-cb61c3e9d837",
+    "title": "Cinco minutos",
+    "artist": "Lucas Sugo",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=XbGqd8GtpPc",
+    "videoId": "XbGqd8GtpPc",
+    "startAt": 52,
+    "challengeAt": 70
+},
+{
+    "id": "564cdb6b-bd1f-4e94-a2dc-a41ef61d671e",
+    "title": "Mayonesa",
+    "artist": "Chocolate",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=T6NhuWYnxW0",
+    "videoId": "T6NhuWYnxW0",
+    "startAt": 25,
+    "challengeAt": 34
+},
+{
+    "id": "6a7b464f-f5dd-49ec-b5b3-dd60161211ec",
+    "title": "Mentirosa",
+    "artist": "Ráfaga",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=ihrUZRxgef4",
+    "videoId": "ihrUZRxgef4",
+    "startAt": 44,
+    "challengeAt": 54
+},
+{
+    "id": "dbc7691d-8ea8-4029-88b6-539ce339ffab",
+    "title": "Bombón asesino",
+    "artist": "Los Palmeras",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=UeFC_9oGqWg",
+    "videoId": "UeFC_9oGqWg",
+    "startAt": 27,
+    "challengeAt": 42
+},
+{
+    "id": "741fa1c7-4f28-4fc3-83f1-fdcbb72927ea",
+    "title": "Rakata",
+    "artist": "Wisin & Yandel",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=giMhlfc6pzw",
+    "videoId": "giMhlfc6pzw",
+    "startAt": 21,
+    "challengeAt": 35
+},
+{
+    "id": "77195427-eb71-4ecc-be4f-21f4907a230d",
+    "title": "Tití me preguntó",
+    "artist": "Bad Bunny",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=Cr8K88UcO0s",
+    "videoId": "Cr8K88UcO0s",
+    "startAt": 59,
+    "challengeAt": 79
+},
+{
+    "id": "f95ce3ae-243f-41a2-90ef-48bc3928737b",
+    "title": "Ciega, sordomuda",
+    "artist": "Shakira",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=MVJl2xDrvsk",
+    "videoId": "MVJl2xDrvsk",
+    "startAt": 38,
+    "challengeAt": 46
+},
+{
+    "id": "b537ff38-0ad9-4f5a-8810-be87d2031c15",
+    "title": "Antología",
+    "artist": "Shakira",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=ZGsjpuUrKGc",
+    "videoId": "ZGsjpuUrKGc",
+    "startAt": 38,
+    "challengeAt": 59
+},
+{
+    "id": "f1ed2599-101a-49f2-adf3-d30ed8acb035",
+    "title": "La camisa negra",
+    "artist": "Juanes",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=kRt2sRyup6A",
+    "videoId": "kRt2sRyup6A",
+    "startAt": 42,
+    "challengeAt": 53
+},
+{
+    "id": "b8cc5dcb-16c3-4733-a28a-5fd8ce5a1aeb",
+    "title": "Rayando el sol",
+    "artist": "Maná",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=8lbsQyMhMT8",
+    "videoId": "8lbsQyMhMT8",
+    "startAt": 40,
+    "challengeAt": 57
+},
+{
+    "id": "5ccff6ee-374a-48cf-9402-810d2e05aff4",
+    "title": "Clavado en un bar",
+    "artist": "Maná",
+    "category": "ROCK LATINO",
+    "url": "https://www.youtube.com/watch?v=fBrX8ym3dBM",
+    "videoId": "fBrX8ym3dBM",
+    "startAt": 20,
+    "challengeAt": 51
+},
+
+{
+    "id": "06c2e42c-4e95-4ba6-9b9c-2c52a95b71c3",
+    "title": "Ahora te puedes marchar",
+    "artist": "Luis Miguel",
+    "category": "POP LATINO",
+    "url": "https://www.youtube.com/watch?v=yG7MPEQm1-w",
+    "videoId": "yG7MPEQm1-w",
+    "startAt": 17,
+    "challengeAt": 51
+},
+
+{
+    "id": "7fa27099-e033-4ba8-ae2b-28a868976cf8",
+    "title": "Corazón partío",
+    "artist": "Alejandro Sanz",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=ZMUqIoDtSwc",
+    "videoId": "ZMUqIoDtSwc",
+    "startAt": 55,
+    "challengeAt": 72
+},
+{
+    "id": "88ae29d3-514f-426d-8dd9-45e04dd9684c",
+    "title": "Azul",
+    "artist": "Cristian Castro",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=29NM6ySmwfQ",
+    "videoId": "29NM6ySmwfQ",
+    "startAt": 44,
+    "challengeAt": 59
+},
+{
+    "id": "f30ad5e6-d9b0-420d-9e1d-9a57c2c1a24f",
+    "title": "No me doy por vencido",
+    "artist": "Luis Fonsi",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=8hRGBcr_gJc",
+    "videoId": "8hRGBcr_gJc",
+    "startAt": 52,
+    "challengeAt": 62
+},
+{
+    "id": "9426efae-568e-464a-b032-ed228f23a67f",
+    "title": "Entra en mi vida",
+    "artist": "Sin Bandera",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=-hoZpSoKAYE",
+    "videoId": "-hoZpSoKAYE",
+    "startAt": 29,
+    "challengeAt": 53
+},
+{
+    "id": "573ee1a0-f05f-4604-97a3-5a038d70d46c",
+    "title": "Historia de taxi",
+    "artist": "Ricardo Arjona",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=-apU2sviHCM",
+    "videoId": "-apU2sviHCM",
+    "startAt": 143,
+    "challengeAt": 162
+},
+{
+    "id": "58d067e1-116c-4262-848e-d56a44acd69f",
+    "title": "Caraluna",
+    "artist": "Bacilos",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=hsZnfACtTiw",
+    "videoId": "hsZnfACtTiw",
+    "startAt": 0,
+    "challengeAt": 28
+},
+{
+    "id": "e3ce819f-15c2-4af6-83ee-60cc3ba92df8",
+    "title": "Rosas",
+    "artist": "La Oreja de Van Gogh",
+    "category": "POP LATINO",
+    "url": "https://www.youtube.com/watch?v=nYnLVWXmRm8",
+    "videoId": "nYnLVWXmRm8",
+    "startAt": 50,
+    "challengeAt": 69
+},
+{
+    "id": "285764da-9957-4eb7-9d25-176cd4d156d7",
+    "title": "Vivir mi vida",
+    "artist": "Marc Anthony",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=YXnjy5YlDwk",
+    "videoId": "YXnjy5YlDwk",
+    "startAt": 77,
+    "challengeAt": 103
+},
+{
+    "id": "0605bf1e-e615-40ec-9bcb-f507135f249c",
+    "title": "La cosa más bella",
+    "artist": "Eros Ramazzotti",
+    "category": "BALADAS",
+    "url": "https://www.youtube.com/watch?v=UojBaKX5Vz4",
+    "videoId": "UojBaKX5Vz4",
+    "startAt": 59,
+    "challengeAt": 89
+},
+{
+    "id": "4496b717-732a-4d7e-b827-75437a7ddcaa",
+    "title": "Suavemente",
+    "artist": "Elvis Crespo",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=WPiEbYSF9kE",
+    "videoId": "WPiEbYSF9kE",
+    "startAt": 43,
+    "challengeAt": 63
+},
+{
+    "id": "fec989ff-3b36-4bc4-9c6c-9f23ee3918a9",
+    "title": "De música ligera",
+    "artist": "Soda Stereo",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=T_FkEw27XJ0",
+    "videoId": "T_FkEw27XJ0",
+    "startAt": 53,
+    "challengeAt": 62
+},
+{
+    "id": "198c3b21-c8de-4f9f-a1d3-103eff08aa1e",
+    "title": "Obsesión",
+    "artist": "Aventura",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=8_QY5gFQUTg",
+    "videoId": "8_QY5gFQUTg",
+    "startAt": 38,
+    "challengeAt": 60
+},
+{
+    "id": "1d00360b-ec1e-4254-8a81-ed0e2e96cfe3",
+    "title": "No me arrepiento de este amor",
+    "artist": "Gilda",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=8iUkmnLc1ec",
+    "videoId": "8iUkmnLc1ec",
+    "startAt": 18,
+    "challengeAt": 39
+},
+{
+    "id": "28ffcdab-5f7a-4815-801f-d69f8fc0e33f",
+    "title": "Paisaje",
+    "artist": "Gilda",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=BAuwMLmDrfA",
+    "videoId": "BAuwMLmDrfA",
+    "startAt": 55,
+    "challengeAt": 79
+},
+{
+    "id": "50b7e26a-ce30-45df-bb2d-47ad4ae45343",
+    "title": "Ciudad mágica",
+    "artist": "Tan Biónica",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=ZCPACcVgJ3U",
+    "videoId": "ZCPACcVgJ3U",
+    "startAt": 11,
+    "challengeAt": 31
+},
+{
+    "id": "eb38fab6-097d-4156-8689-7d3e01b428db",
+    "title": "Pasos al costado",
+    "artist": "Turf",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=TJkmo1PzfJg",
+    "videoId": "TJkmo1PzfJg",
+    "startAt": 34,
+    "challengeAt": 48
+},
+{
+    "id": "c4906d48-74a2-44d5-a4d5-f411d2143c5b",
+    "title": "Gasolina",
+    "artist": "Daddy Yankee",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
+    "videoId": "CCF1_jI8Prk",
+    "startAt": 16,
+    "challengeAt": 30
+},
+{
+    "id": "modern-001",
+    "title": "AUTOMÁTICO",
+    "artist": "María Becerra",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=H0Gk2wGNtIk",
+    "videoId": "H0Gk2wGNtIk",
+    "startAt": 33,
+    "challengeAt": 56
+},
+{
+    "id": "modern-004",
+    "title": "La_Original.mp3",
+    "artist": "Emilia & TINI",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=rIcZ6X0jIl4",
+    "videoId": "rIcZ6X0jIl4",
+    "startAt": 0,
+    "challengeAt": 19
+},
+{
+    "id": "modern-006",
+    "title": "La Triple T",
+    "artist": "TINI",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=SydGHrvcTZA",
+    "videoId": "SydGHrvcTZA",
+    "startAt": 3,
+    "challengeAt": 32
+},
+{
+    "id": "modern-007",
+    "title": "Cupido",
+    "artist": "TINI",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=4k1fm6YNsg8",
+    "videoId": "4k1fm6YNsg8",
+    "startAt": 13,
+    "challengeAt": 38
+},
+{
+    "id": "modern-008",
+    "title": "Miénteme",
+    "artist": "TINI & María Becerra",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=iuUEsXAAQ4g",
+    "videoId": "iuUEsXAAQ4g",
+    "startAt": 3,
+    "challengeAt": 24
+},
+{
+    "id": "modern-012",
+    "title": "YA NO VUELVAS",
+    "artist": "La K'onga, Luck Ra & Ke Personajes",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=Mroued07Z2U",
+    "videoId": "Mroued07Z2U",
+    "startAt": 13,
+    "challengeAt": 39
+},
+{
+    "id": "modern-014",
+    "title": "Una Foto Remix",
+    "artist": "Mesita, Nicki Nicole, Emilia & Tiago PZK",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=YECtCAW-KDI",
+    "videoId": "YECtCAW-KDI",
+    "startAt": 6,
+    "challengeAt": 29
+},
+{
+    "id": "modern-016",
+    "title": "GIVENCHY",
+    "artist": "Duki",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=ymvYySd_P2E",
+    "videoId": "ymvYySd_P2E",
+    "startAt": 1,
+    "challengeAt": 24
+},
+{
+    "id": "modern-017",
+    "title": "Quevedo: Bzrp Music Sessions, Vol. 52",
+    "artist": "Bizarrap & Quevedo",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=A_g3lMcWVy0",
+    "videoId": "A_g3lMcWVy0",
+    "startAt": 13,
+    "challengeAt": 43
+},
+{
+    "id": "modern-018",
+    "title": "Shakira: Bzrp Music Sessions, Vol. 53",
+    "artist": "Bizarrap & Shakira",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=CocEMWdc7Ck",
+    "videoId": "CocEMWdc7Ck",
+    "startAt": 30,
+    "challengeAt": 53
+},
+{
+    "id": "modern-019",
+    "title": "Columbia",
+    "artist": "Quevedo",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=QlZNGcVfeF0",
+    "videoId": "QlZNGcVfeF0",
+    "startAt": 65,
+    "challengeAt": 86
+},
+{
+    "id": "modern-022",
+    "title": "Classy 101",
+    "artist": "Feid & Young Miko",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=cD5T1Y4b7wA",
+    "videoId": "cD5T1Y4b7wA",
+    "startAt": 7,
+    "challengeAt": 27
+},
+{
+    "id": "modern-025",
+    "title": "BAILE INoLVIDABLE",
+    "artist": "Bad Bunny",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=a1Femq4NPxs",
+    "videoId": "a1Femq4NPxs",
+    "startAt": 172,
+    "challengeAt": 196
+},
+{
+    "id": "modern-027",
+    "title": "Me Porto Bonito",
+    "artist": "Bad Bunny & Chencho Corleone",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=saGYMhApaH8",
+    "videoId": "saGYMhApaH8",
+    "startAt": 26,
+    "challengeAt": 41
+},
+{
+    "id": "modern-028",
+    "title": "Moscow Mule",
+    "artist": "Bad Bunny",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=p38WgakuYDo",
+    "videoId": "p38WgakuYDo",
+    "startAt": 88,
+    "challengeAt": 107
+},
+{
+    "id": "modern-031",
+    "title": "Si Antes Te Hubiera Conocido",
+    "artist": "KAROL G",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=MgsdDfdGdHc",
+    "videoId": "MgsdDfdGdHc",
+    "startAt": 81,
+    "challengeAt": 101
+},
+{
+    "id": "modern-032",
+    "title": "PROVENZA",
+    "artist": "KAROL G",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=ca48oMV59LU",
+    "videoId": "ca48oMV59LU",
+    "startAt": 1,
+    "challengeAt": 19
+},
+{
+    "id": "modern-033",
+    "title": "TQG",
+    "artist": "KAROL G & Shakira",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=jZGpkLElSu8",
+    "videoId": "jZGpkLElSu8",
+    "startAt": 42,
+    "challengeAt": 62
+},
+{
+    "id": "modern-035",
+    "title": "MAMIII",
+    "artist": "Becky G & KAROL G",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=flL8ZMqIWGA",
+    "videoId": "flL8ZMqIWGA",
+    "startAt": 87,
+    "challengeAt": 108
+},
+{
+    "id": "modern-036",
+    "title": "Todo de Ti",
+    "artist": "Rauw Alejandro",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=CFPLIaMpGrY",
+    "videoId": "CFPLIaMpGrY",
+    "startAt": 54,
+    "challengeAt": 69
+},
+{
+    "id": "modern-038",
+    "title": "DESPECHÁ",
+    "artist": "ROSALÍA",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=5g2hT4GmAGU",
+    "videoId": "5g2hT4GmAGU",
+    "startAt": 0,
+    "challengeAt": 21
+},
+{
+    "id": "modern-040",
+    "title": "La Bachata",
+    "artist": "Manuel Turizo",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=TiM_TFpT_DE",
+    "videoId": "TiM_TFpT_DE",
+    "startAt": 37,
+    "challengeAt": 52
+},
+{
+    "id": "modern-041",
+    "title": "El Merengue",
+    "artist": "Marshmello & Manuel Turizo",
+    "category": "MÚSICA LATINA",
+    "url": "https://www.youtube.com/watch?v=25vNYV0qdgA",
+    "videoId": "25vNYV0qdgA",
+    "startAt": 31,
+    "challengeAt": 54
+},
+{
+    "id": "modern-042",
+    "title": "Monotonía",
+    "artist": "Shakira & Ozuna",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=j5y6xLpRwx4",
+    "videoId": "j5y6xLpRwx4",
+    "startAt": 24,
+    "challengeAt": 54
+},
+{
+    "id": "modern-044",
+    "title": "Envolver",
+    "artist": "Anitta",
+    "category": "REGGAETÓN",
+    "url": "https://www.youtube.com/watch?v=hFCjGiawJi4",
+    "videoId": "hFCjGiawJi4",
+    "startAt": 8,
+    "challengeAt": 30
+},
+{
+    "id": "modern-047",
+    "title": "Un x100to",
+    "artist": "Grupo Frontera & Bad Bunny",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=3inw26U-os4",
+    "videoId": "3inw26U-os4",
+    "startAt": 1,
+    "challengeAt": 25
+}, 
+{
+    "id": "new-001",
+    "title": "HOLA PERDIDA",
+    "artist": "Luck Ra & KHEA",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=b6Zc4nUgxHk",
+    "videoId": "b6Zc4nUgxHk",
+    "startAt": 11,
+    "challengeAt": 36
+},
+{
+    "id": "new-002",
+    "title": "LA MOROCHA",
+    "artist": "Luck Ra & BM",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=mo7MpQZRd5Q",
+    "videoId": "mo7MpQZRd5Q",
+    "startAt": 43,
+    "challengeAt": 55
+},
+{
+    "id": "new-003",
+    "title": "QUÉ SED",
+    "artist": "Luck Ra & Ulises Bueno",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=7t7DOyCVKL4",
+    "videoId": "7t7DOyCVKL4",
+    "startAt": 24,
+    "challengeAt": 38
+},
+{
+    "id": "new-006",
+    "title": "LOS DEL ESPACIO",
+    "artist": "LIT killah, Tiago PZK, María Becerra, Duki, Emilia, Rusherking, Big One & FMK",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=eBSQug_xtwc",
+    "videoId": "eBSQug_xtwc",
+    "startAt": 24,
+    "challengeAt": 38
+},
+{
+    "id": "new-008",
+    "title": "AMARGURA",
+    "artist": "KAROL G",
+    "category": "HITS ACTUALES",
+    "url": "https://www.youtube.com/watch?v=hlgx4OKsWtE",
+    "videoId": "hlgx4OKsWtE",
+    "startAt": 95,
+    "challengeAt": 107
+},
+{
+    "id": "new-019",
+    "title": "TÍRATE UN PASO",
+    "artist": "Los Wachiturros",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=gZKYxtDHymc",
+    "videoId": "gZKYxtDHymc",
+    "startAt": 0,
+    "challengeAt": 15
+},
+{
+    "id": "new-020",
+    "title": "UNA CERVEZA",
+    "artist": "Ráfaga",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=by4EHmvME1c",
+    "videoId": "by4EHmvME1c",
+    "startAt": 23,
+    "challengeAt": 47
+},
+{
+    "id": "new-021",
+    "title": "COMADRE COMPADRE",
+    "artist": "Los Fatales",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=ABQmiJ9b4No",
+    "videoId": "ABQmiJ9b4No",
+    "startAt": 64,
+    "challengeAt": 80
+},
+{
+    "id": "new-022",
+    "title": "PIZZA MUZZARELLA",
+    "artist": "Los Fatales",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=hbD4Ng1E3Jg",
+    "videoId": "hbD4Ng1E3Jg",
+    "startAt": 29,
+    "challengeAt": 55
+},
+{
+    "id": "new-023",
+    "title": "POLVO DE ESTRELLAS",
+    "artist": "Karibe con K",
+    "category": "PLENA URUGUAYA",
+    "url": "https://www.youtube.com/watch?v=af1PJNlIPlU",
+    "videoId": "af1PJNlIPlU",
+    "startAt": 55,
+    "challengeAt": 78
+},
+{
+    "id": "new-024",
+    "title": "LA VENTANITA",
+    "artist": "Grupo Sombras",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=6ZbIs1HA07Y",
+    "videoId": "6ZbIs1HA07Y",
+    "startAt": 62,
+    "challengeAt": 79
+},
+{
+    "id": "new-026",
+    "title": "FUISTE",
+    "artist": "Gilda",
+    "category": "CUMBIA ARGENTINA",
+    "url": "https://www.youtube.com/watch?v=mm_SwD5PYvY",
+    "videoId": "mm_SwD5PYvY",
+    "startAt": 32,
+    "challengeAt": 52
+},
+{
+    "id": "new-027",
+    "title": "OCHO CUARENTA",
+    "artist": "Rodrigo",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=3QKR5RxSV1E",
+    "videoId": "3QKR5RxSV1E",
+    "startAt": 86,
+    "challengeAt": 114
+},
+{
+    "id": "new-028",
+    "title": "BESO A BESO",
+    "artist": "La Mona Jiménez",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=Xv2vXP7R-KI",
+    "videoId": "Xv2vXP7R-KI",
+    "startAt": 18,
+    "challengeAt": 38
+},
+{
+    "id": "new-030",
+    "title": "UNIVERSO PARALELO",
+    "artist": "La K'onga & Nahuel Pennisi",
+    "category": "CUARTETO",
+    "url": "https://www.youtube.com/watch?v=T6Es4yNHEIM",
+    "videoId": "T6Es4yNHEIM",
+    "startAt": 13,
+    "challengeAt": 32
+},
+{
+    "id": "cuarteto-nos-001",
+    "title": "YA NO SÉ QUÉ HACER CONMIGO",
+    "artist": "El Cuarteto de Nos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=y9LlnLTH87U",
+    "videoId": "y9LlnLTH87U",
+    "startAt": 28,
+    "challengeAt": 56
+},
+{
+    "id": "cuarteto-nos-002",
+    "title": "LO MALO DE SER BUENO",
+    "artist": "El Cuarteto de Nos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=S_roMeig-YQ",
+    "videoId": "S_roMeig-YQ",
+    "startAt": 9,
+    "challengeAt": 30
+},
+{
+    "id": "cuarteto-nos-005",
+    "title": "INVIERNO DEL 92",
+    "artist": "El Cuarteto de Nos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=oRsZu_EdBWc",
+    "videoId": "oRsZu_EdBWc",
+    "startAt": 16,
+    "challengeAt": 36
+},
+{
+    "id": "cuarteto-nos-004",
+    "title": "EL HIJO DE HERNÁNDEZ",
+    "artist": "El Cuarteto de Nos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=8wZhonIGkGA",
+    "videoId": "8wZhonIGkGA",
+    "startAt": 16,
+    "challengeAt": 24
+},
+{
+    "id": "ntvg-001",
+    "title": "VENGANZA",
+    "artist": "No Te Va Gustar & Nicki Nicole",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=6gHnmXB4t1k",
+    "videoId": "6gHnmXB4t1k",
+    "startAt": 54,
+    "challengeAt": 66
+},
+{
+    "id": "bebe-001",
+    "title": "MALO",
+    "artist": "Bebe",
+    "category": "POP LATINO",
+    "url": "https://www.youtube.com/watch?v=90GqAf3zJ8s",
+    "videoId": "90GqAf3zJ8s",
+    "startAt": 6,
+    "challengeAt": 33
+},
+{
+    "id": "final-001",
+    "title": "A LAS NUEVE",
+    "artist": "No Te Va Gustar",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=30oa0b2mdUo",
+    "videoId": "30oa0b2mdUo",
+    "startAt": 46,
+    "challengeAt": 69
+},
+{
+    "id": "final-002",
+    "title": "ESE MALDITO MOMENTO",
+    "artist": "No Te Va Gustar",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=NvB0sFK1sjY",
+    "videoId": "NvB0sFK1sjY",
+    "startAt": 38,
+    "challengeAt": 61
+},
+{
+    "id": "final-003",
+    "title": "TAN LEJOS",
+    "artist": "No Te Va Gustar",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=GBsRPUxMkkw",
+    "videoId": "GBsRPUxMkkw",
+    "startAt": 96,
+    "challengeAt": 112
+},
+{
+    "id": "final-005",
+    "title": "EL VIEJO",
+    "artist": "La Vela Puerca",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=WMmqBjFIUIQ",
+    "videoId": "WMmqBjFIUIQ",
+    "startAt": 40,
+    "challengeAt": 57
+},
+{
+    "id": "final-006",
+    "title": "LA BOLSA",
+    "artist": "Bersuit Vergarabat",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=7TWfS0rY5jg",
+    "videoId": "7TWfS0rY5jg",
+    "startAt": 29,
+    "challengeAt": 45
+},
+{
+    "id": "final-007",
+    "title": "COMO ALÍ",
+    "artist": "Los Piojos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=vDA8vEvDaMU",
+    "videoId": "vDA8vEvDaMU",
+    "startAt": 35,
+    "challengeAt": 53
+},
+{
+    "id": "final-008",
+    "title": "CAMPANAS EN LA NOCHE",
+    "artist": "Los Tipitos",
+    "category": "ROCK NACIONAL",
+    "url": "https://www.youtube.com/watch?v=sNl9W2WmVrA",
+    "videoId": "sNl9W2WmVrA",
+    "startAt": 42,
+    "challengeAt": 62
+}
+
+
+]

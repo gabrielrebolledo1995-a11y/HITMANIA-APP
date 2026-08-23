@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   HITMANÍA — TV
+  </title>
+  <link href="tv-karaoke.css" rel="stylesheet"/>
+  <link href="css/word-tv.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <img id="stage" src="assets/img/hitmania-tv-bg.png" alt="">
+  <section class="screen">
+   <header class="top-bar">
+    <div class="mini-logo">
+     HITMANÍA
+    </div>
+    <div class="round-title" id="roundTitle">
+     RONDA 1
+    </div>
+    <div class="tv-status">
+     PANTALLA DE JUEGO
+    </div>
+   </header>
+   <main class="game-layout">
+    <article class="team-card team-one">
+     <div class="team-label">
+      EQUIPO 1
+     </div>
+     <h2 class="team-name" id="team1Name">
+      Equipo 1
+     </h2>
+     <div class="score" id="score1">
+      0
+     </div>
+    </article>
+   <section class="center-panel word-center">
+    <div class="word-header">
+        PALABRA MUSICAL
+    </div>
+
+  <div class="slot-machine">
+
+    <div class="slot-label">
+      ENCONTRÁ UNA CANCIÓN QUE CONTENGA:
+    </div>
+
+    <div class="slot-window">
+      <div id="wordDisplay" class="word-display">
+        PREPARADOS...
+      </div>
+    </div>
+
+  </div>
+
+</section>
+     <div class="team-label">
+      EQUIPO 2
+     </div>
+     <h2 class="team-name" id="team2Name">
+      Equipo 2
+     </h2>
+     <div class="score" id="score2">
+      0
+     </div>
+    </article>
+   </main>
+   <div class="bottom-message" id="bottomMessage">
+    Esperando al conductor…
+   </div>
+  </section>
+  <div class="roulette-overlay" id="rouletteOverlay">
+   <div class="roulette-title">
+    RULETA DE CATEGORÍAS
+   </div>
+   <div class="roulette-stage">
+    <div class="roulette-pointer">
+    </div>
+    <div class="roulette-wheel" id="rouletteWheel">
+     <canvas class="roulette-canvas" height="900" id="rouletteCanvas" width="900">
+     </canvas>
+    </div>
+    <div class="roulette-center">
+     <div>
+      <small>
+       CATEGORÍA
+      </small>
+      <div class="roulette-category-live" id="rouletteLiveCategory">
+       PREPARANDO…
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="roulette-result" id="rouletteResult">
+   </div>
+  </div>
+  <button class="fullscreen" onclick="document.documentElement.requestFullscreen?.()">
+   ⛶ PANTALLA COMPLETA
+  </button>
+  <script src="tv-karaoke.js">
+  </script>
+  <script src="js/tv.js">
+  </script>
+ </body>
+</html>

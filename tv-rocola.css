@@ -1,0 +1,2049 @@
+#rocolaTVOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: none;
+    color: white;
+
+    background:
+        radial-gradient(circle at 50% 38%,
+            rgba(113, 38, 190, .34) 0%,
+            rgba(45, 15, 86, .20) 28%,
+            transparent 55%),
+        radial-gradient(circle at 15% 85%,
+            rgba(156, 45, 255, .15),
+            transparent 34%),
+        radial-gradient(circle at 88% 82%,
+            rgba(28, 113, 255, .12),
+            transparent 35%),
+        linear-gradient(
+            135deg,
+            #08040f 0%,
+            #10071d 45%,
+            #070510 100%
+        );
+
+    font-family:
+        Inter,
+        system-ui,
+        Arial,
+        sans-serif;
+
+    overflow: hidden;
+}
+
+
+/* Luces ambientales del escenario */
+#rocolaTVOverlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(190, 78, 255, .025) 50%,
+            transparent 100%
+        );
+
+    box-shadow:
+        inset 0 0 8vw rgba(0,0,0,.65);
+}
+
+
+#rocolaTVOverlay.active {
+    display: block;
+}
+
+
+/* ==================================================
+   CABECERA
+================================================== */
+
+.rocolaTVHeader {
+    height: 18vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6vw;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+.rocolaTVBrand {
+    font-size: 2.6vw;
+    font-weight: 1000;
+    letter-spacing: .4vw;
+
+    background:
+        linear-gradient(
+            180deg,
+            #e6b5ff 0%,
+            #b75cff 45%,
+            #8e39e9 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 1.2vw rgba(183,92,255,.25);
+
+    filter:
+        drop-shadow(0 0 .7vw rgba(183,92,255,.35));
+}
+
+
+.rocolaTVGame {
+    font-size: 2vw;
+    font-weight: 1000;
+    letter-spacing: .15vw;
+
+    text-shadow:
+        0 0 1.5vw rgba(255,255,255,.12);
+}
+
+
+/* ==================================================
+   MÁQUINA CENTRAL
+================================================== */
+
+.rocolaTVMachine {
+    position: absolute;
+
+    left: 8vw;
+    top: 21vh;
+
+    width: 68vw;
+    height: 62vh;
+
+    padding: 3vh 3vw;
+
+    border-radius: 2vw;
+
+    border:
+        .12vw solid rgba(198,140,255,.55);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22,10,42,.92),
+            rgba(8,5,20,.94)
+        );
+
+    box-shadow:
+        0 0 1.5vw rgba(167,74,255,.16),
+        0 0 5vw rgba(112,45,255,.16),
+        inset 0 0 3vw rgba(145,70,255,.08);
+
+    overflow: hidden;
+}
+
+
+/* brillo superior del panel */
+.rocolaTVMachine::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: .15vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #c875ff,
+            #7d64ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1.3vw rgba(194,104,255,.8);
+}
+
+
+/* reflejo muy sutil */
+.rocolaTVMachine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,.025),
+            transparent 27%
+        );
+}
+
+
+.rocolaTVLabel {
+    text-align: center;
+
+    font-size: 1.2vw;
+    font-weight: 1000;
+
+    letter-spacing: .6vw;
+
+    color: #d1afff;
+
+    margin-bottom: 3vh;
+
+    text-shadow:
+        0 0 1vw rgba(186,119,255,.45);
+}
+
+
+/* ==================================================
+   VENTANA DE LA PALABRA
+================================================== */
+
+.rocolaTVWindow {
+    position: relative;
+
+    height: 37vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 1.7vw;
+
+    border:
+        .16vw solid rgba(190,122,255,.72);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(73,30,116,.72) 0%,
+            rgba(30,12,54,.92) 48%,
+            rgba(7,5,16,.98) 100%
+        );
+
+    box-shadow:
+        inset 0 0 5vw rgba(142,61,255,.24),
+        inset 0 0 1vw rgba(214,160,255,.12),
+        0 0 1.3vw rgba(157,72,255,.22);
+}
+
+
+/* luz interior */
+.rocolaTVWindow::before {
+    content: "";
+    position: absolute;
+
+    width: 60%;
+    height: 70%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(174,82,255,.15),
+            transparent 70%
+        );
+
+    filter: blur(1vw);
+
+    pointer-events: none;
+}
+
+
+/* línea luminosa inferior */
+.rocolaTVWindow::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 15%;
+
+    width: 70%;
+    height: .12vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(193,106,255,.85),
+            transparent
+        );
+
+    box-shadow:
+        0 0 1vw rgba(193,106,255,.65);
+}
+
+
+#rocolaTVWord {
+    position: relative;
+    z-index: 2;
+
+    max-width: 95%;
+
+    text-align: center;
+
+    font-size: 6.8vw;
+    font-weight: 1000;
+
+    letter-spacing: .15vw;
+
+    color: #fff;
+
+    text-shadow:
+        0 .08vw 0 rgba(255,255,255,.25),
+        0 0 .8vw rgba(255,255,255,.16),
+        0 0 2.2vw rgba(180,92,255,.55);
+
+    filter:
+        drop-shadow(0 0 .5vw rgba(171,83,255,.25));
+}
+
+
+#rocolaTVWord.spinning {
+    filter: blur(.12vw);
+    transform: scale(.96);
+}
+
+
+#rocolaTVWord.winner {
+    animation:
+        rocolaWinner .7s
+        cubic-bezier(.2,.8,.2,1.3);
+}
+
+
+/* ==================================================
+   INSTRUCCIÓN
+================================================== */
+
+#rocolaTVInstruction {
+    position: relative;
+    z-index: 2;
+
+    height: 10vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    font-size: 1.5vw;
+    font-weight: 900;
+
+    letter-spacing: .08vw;
+
+    color: rgba(255,255,255,.94);
+
+    text-shadow:
+        0 0 1vw rgba(255,255,255,.12);
+}
+
+
+#rocolaTVInstruction.correct {
+    color: #41f19a;
+
+    font-size: 3vw;
+
+    text-shadow:
+        0 0 .8vw rgba(65,241,154,.45),
+        0 0 2vw rgba(65,241,154,.35);
+}
+
+
+#rocolaTVInstruction.wrong {
+    color: #ff5876;
+
+    font-size: 3vw;
+
+    text-shadow:
+        0 0 .8vw rgba(255,88,118,.45),
+        0 0 2vw rgba(255,88,118,.35);
+}
+
+
+#rocolaTVInstruction.singing {
+    color: #e0a1ff;
+
+    font-size: 2.6vw;
+
+    text-shadow:
+        0 0 .8vw rgba(213,140,255,.45),
+        0 0 2vw rgba(213,140,255,.30);
+}
+
+
+/* ==================================================
+   CRONÓMETRO
+================================================== */
+
+.rocolaTVTimerBox {
+    position: absolute;
+
+    right: 5vw;
+    top: 30vh;
+
+    width: 15vw;
+    height: 36vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 2vw;
+
+    border:
+        .12vw solid rgba(174,125,225,.35);
+
+    background:
+        linear-gradient(
+            155deg,
+            rgba(24,12,43,.94),
+            rgba(7,5,17,.96)
+        );
+
+    box-shadow:
+        0 0 3vw rgba(109,44,180,.12),
+        inset 0 0 2.5vw rgba(139,61,255,.08);
+
+    overflow: hidden;
+}
+
+
+/* línea superior del marcador */
+.rocolaTVTimerBox::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    width: 65%;
+    height: .13vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #b85fff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1vw rgba(184,95,255,.65);
+}
+
+
+.rocolaTVTimerLabel {
+    font-size: 1.1vw;
+    font-weight: 1000;
+
+    letter-spacing: .4vw;
+
+    color: #cdbce7;
+
+    text-shadow:
+        0 0 .8vw rgba(190,150,255,.25);
+}
+
+
+#rocolaTVTimer {
+    margin-top: 2vh;
+
+    font-size: 7vw;
+    line-height: 1;
+
+    font-weight: 1000;
+
+    font-variant-numeric:
+        tabular-nums;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 .8vw rgba(255,255,255,.22),
+        0 0 2vw rgba(172,94,255,.16);
+}
+
+
+#rocolaTVTimer.danger {
+    color: #ff6680;
+
+    text-shadow:
+        0 0 .8vw rgba(255,70,100,.55),
+        0 0 2vw rgba(255,50,90,.38);
+
+    animation:
+        rocolaDanger .55s
+        infinite alternate;
+}
+
+
+/* ==================================================
+   ANIMACIONES
+================================================== */
+
+@keyframes rocolaWinner {
+
+    0% {
+        opacity: .3;
+        transform: scale(.55);
+        filter: blur(.25vw);
+    }
+
+    65% {
+        transform: scale(1.16);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes rocolaDanger {
+
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.10);
+        opacity: .65;
+    }
+}
+/* ==================================================
+   MEJORA VISUAL ROCOLA - ESCENARIO / PANEL / TIMER
+================================================== */
+
+/* Fondo más tipo show */
+#rocolaTVOverlay {
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(170, 70, 255, .22) 0%,
+            rgba(80, 25, 145, .12) 28%,
+            transparent 58%
+        ),
+        radial-gradient(
+            circle at 15% 90%,
+            rgba(195, 40, 255, .16),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 86%,
+            rgba(35, 125, 255, .16),
+            transparent 36%
+        ),
+        linear-gradient(
+            135deg,
+            #05030c 0%,
+            #10051c 45%,
+            #050611 100%
+        );
+}
+
+/* Luces diagonales tipo escenario */
+#rocolaTVOverlay::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            68deg,
+            transparent 35%,
+            rgba(196, 84, 255, .07) 44%,
+            transparent 51%
+        ),
+        linear-gradient(
+            112deg,
+            transparent 38%,
+            rgba(55, 130, 255, .06) 47%,
+            transparent 55%
+        );
+
+    filter: blur(1.5vw);
+}
+
+/* Panel central con más volumen */
+.rocolaTVMachine {
+    border:
+        .14vw solid rgba(210, 148, 255, .72);
+
+    background:
+        linear-gradient(
+            150deg,
+            rgba(27, 11, 51, .96),
+            rgba(8, 4, 18, .98)
+        );
+
+    box-shadow:
+        0 0 1.2vw rgba(211, 126, 255, .24),
+        0 0 4vw rgba(122, 46, 255, .22),
+        0 2vw 5vw rgba(0,0,0,.48),
+        inset 0 0 3vw rgba(164, 71, 255, .10);
+}
+
+/* Marco interior más brillante */
+.rocolaTVWindow {
+    border:
+        .18vw solid rgba(202, 128, 255, .85);
+
+    box-shadow:
+        inset 0 0 5vw rgba(152, 63, 255, .28),
+        inset 0 0 1.5vw rgba(255,255,255,.05),
+        0 0 1vw rgba(208, 119, 255, .40),
+        0 0 3vw rgba(145, 66, 255, .18);
+}
+
+/* Cronómetro más protagonista */
+.rocolaTVTimerBox {
+    border:
+        .14vw solid rgba(155, 178, 255, .48);
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(80, 57, 140, .32),
+            rgba(8, 5, 18, .96) 70%
+        );
+
+    box-shadow:
+        0 0 1.4vw rgba(120, 93, 255, .22),
+        0 0 4vw rgba(61, 95, 255, .14),
+        inset 0 0 2vw rgba(145, 85, 255, .10);
+}
+
+/* Línea neón arriba del reloj */
+.rocolaTVTimerBox::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    width: 64%;
+    height: .13vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #cb76ff,
+            #6f94ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1.2vw rgba(171, 104, 255, .9);
+}
+
+/* Número del tiempo con más presencia */
+#rocolaTVTimer {
+    text-shadow:
+        0 0 .7vw rgba(255,255,255,.35),
+        0 0 1.4vw rgba(176, 112, 255, .24),
+        0 0 3vw rgba(96, 108, 255, .14);
+}
+
+/* Últimos 5 segundos más dramáticos */
+#rocolaTVTimer.danger {
+    color: #ff6688;
+
+    text-shadow:
+        0 0 .8vw rgba(255, 80, 115, .72),
+        0 0 2vw rgba(255, 40, 95, .46),
+        0 0 4vw rgba(255, 30, 85, .22);
+}
+/* =========================================================
+   HITMANÍA ROCOLA — SHOW TV
+   PEGAR AL FINAL DE tv-rocola.css
+========================================================= */
+
+
+/* =========================
+   ESCENARIO GENERAL
+========================= */
+
+#rocolaTVOverlay {
+    background:
+        radial-gradient(circle at 18% 25%,
+            rgba(213, 35, 255, .26),
+            transparent 30%),
+
+        radial-gradient(circle at 82% 28%,
+            rgba(22, 112, 255, .25),
+            transparent 32%),
+
+        radial-gradient(circle at 50% 70%,
+            rgba(134, 39, 255, .18),
+            transparent 38%),
+
+        linear-gradient(
+            115deg,
+            #05020a 0%,
+            #12031d 35%,
+            #080515 55%,
+            #020817 100%
+        );
+
+    isolation: isolate;
+}
+
+
+/* Reflectores / haces de luz */
+
+#rocolaTVOverlay::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            72deg,
+            transparent 34%,
+            rgba(231, 59, 255, .13) 42%,
+            rgba(231, 59, 255, .03) 48%,
+            transparent 54%
+        ),
+
+        linear-gradient(
+            108deg,
+            transparent 36%,
+            rgba(55, 129, 255, .12) 44%,
+            rgba(55, 129, 255, .03) 50%,
+            transparent 56%
+        );
+
+    filter: blur(1vw);
+
+    animation:
+        rocolaLightsMove 7s ease-in-out infinite alternate;
+}
+
+
+/* Piso luminoso */
+
+#rocolaTVOverlay::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -15vh;
+
+    height: 42vh;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(173, 47, 255, .28) 0%,
+            rgba(37, 96, 255, .13) 33%,
+            transparent 68%
+        );
+
+    filter: blur(2vw);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.rocolaTVBrand {
+    font-size: 2.8vw;
+    letter-spacing: .5vw;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #e3a5ff 22%,
+            #b94cff 56%,
+            #7336ff 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter:
+        drop-shadow(0 0 .55vw rgba(219, 93, 255, .8))
+        drop-shadow(0 0 1.7vw rgba(129, 41, 255, .45));
+}
+
+
+.rocolaTVGame {
+    padding: 1.2vh 1.5vw;
+
+    border-radius: 999px;
+
+    border:
+        .08vw solid rgba(255,255,255,.16);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(194, 50, 255, .14),
+            rgba(41, 105, 255, .12)
+        );
+
+    box-shadow:
+        0 0 1.5vw rgba(120, 75, 255, .15),
+        inset 0 0 1vw rgba(255,255,255,.03);
+
+    text-shadow:
+        0 0 1vw rgba(255,255,255,.24);
+}
+
+
+/* =========================
+   MÁQUINA PRINCIPAL
+========================= */
+
+.rocolaTVMachine {
+    border:
+        .14vw solid rgba(205, 113, 255, .82);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 7, 42, .96),
+            rgba(7, 6, 22, .97)
+        );
+
+    box-shadow:
+        0 0 .8vw rgba(227, 113, 255, .50),
+        0 0 2.4vw rgba(151, 47, 255, .24),
+        0 0 6vw rgba(74, 44, 255, .18),
+        0 3vw 6vw rgba(0,0,0,.55),
+        inset 0 0 4vw rgba(144, 51, 255, .08);
+}
+
+
+/* Barra luminosa superior */
+
+.rocolaTVMachine::before {
+    content: "";
+
+    position: absolute;
+
+    top: -.12vw;
+    left: 8%;
+
+    width: 84%;
+    height: .20vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ed4dff 20%,
+            #ad63ff 45%,
+            #5d88ff 70%,
+            transparent
+        );
+
+    box-shadow:
+        0 0 .8vw #d85bff,
+        0 0 2vw rgba(115, 83, 255, .75);
+
+    animation:
+        rocolaNeonPulse 1.8s ease-in-out infinite alternate;
+}
+
+
+/* =========================
+   PALABRA — VENTANA
+========================= */
+
+.rocolaTVWindow {
+    border:
+        .18vw solid rgba(219, 130, 255, .92);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(92, 34, 145, .63) 0%,
+            rgba(36, 13, 66, .86) 42%,
+            rgba(5, 4, 15, .98) 100%
+        );
+
+    box-shadow:
+        inset 0 0 1vw rgba(255,255,255,.06),
+        inset 0 0 4vw rgba(159, 57, 255, .28),
+
+        0 0 .7vw rgba(231, 135, 255, .65),
+        0 0 2.5vw rgba(167, 67, 255, .35),
+        0 0 5vw rgba(83, 76, 255, .15);
+}
+
+
+/* Reflejo tipo pantalla */
+
+.rocolaTVWindow::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8%;
+
+    width: 84%;
+    height: 45%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,.07),
+            transparent 70%
+        );
+
+    filter: blur(1vw);
+}
+
+
+/* Línea de energía inferior */
+
+.rocolaTVWindow::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 12%;
+
+    width: 76%;
+    height: .15vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #f456ff,
+            #7b78ff,
+            #39a1ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1vw rgba(193, 72, 255, .8),
+        0 0 2vw rgba(47, 116, 255, .45);
+}
+
+
+/* =========================
+   PALABRA
+========================= */
+
+#rocolaTVWord {
+    font-size: 7.4vw;
+    letter-spacing: .12vw;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #ffffff 43%,
+            #e6d7ff 72%,
+            #bca2ff 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter:
+        drop-shadow(0 .12vw .05vw rgba(255,255,255,.30))
+        drop-shadow(0 0 .55vw rgba(255,255,255,.35))
+        drop-shadow(0 0 1.5vw rgba(210, 89, 255, .75))
+        drop-shadow(0 0 3.2vw rgba(126, 58, 255, .35));
+}
+
+
+/* Cuando gira */
+
+#rocolaTVWord.spinning {
+    opacity: .82;
+
+    filter:
+        blur(.10vw)
+        drop-shadow(0 0 1.6vw rgba(193, 78, 255, .75));
+
+    transform: scale(.95);
+}
+
+
+/* Cuando queda seleccionada */
+
+#rocolaTVWord.winner {
+    animation:
+        rocolaMegaWinner .8s
+        cubic-bezier(.16,.85,.25,1.32);
+}
+
+
+/* =========================
+   PALABRA LABEL
+========================= */
+
+.rocolaTVLabel {
+    font-size: 1.15vw;
+    letter-spacing: .75vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            #da8aff,
+            #ffffff,
+            #81a9ff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 1.4vw rgba(196, 107, 255, .30);
+}
+
+
+/* =========================
+   INSTRUCCIÓN
+========================= */
+
+#rocolaTVInstruction {
+    font-size: 1.55vw;
+    letter-spacing: .08vw;
+
+    text-shadow:
+        0 .15vw .35vw rgba(0,0,0,.85),
+        0 0 .8vw rgba(255,255,255,.12);
+}
+
+
+/* =========================
+   CRONÓMETRO SHOW
+========================= */
+
+.rocolaTVTimerBox {
+    border:
+        .14vw solid rgba(104, 151, 255, .75);
+
+    background:
+        radial-gradient(
+            circle at 50% 32%,
+            rgba(71, 81, 177, .30),
+            rgba(9, 7, 25, .97) 65%
+        );
+
+    box-shadow:
+        0 0 .8vw rgba(105, 154, 255, .45),
+        0 0 2.5vw rgba(76, 91, 255, .26),
+        0 0 5vw rgba(26, 66, 255, .12),
+        inset 0 0 3vw rgba(94, 71, 255, .10);
+}
+
+
+/* Línea bicolor reloj */
+
+.rocolaTVTimerBox::before {
+    content: "";
+
+    position: absolute;
+
+    top: -.1vw;
+
+    width: 70%;
+    height: .18vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #bb56ff,
+            #4e92ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1.3vw rgba(116, 104, 255, .85);
+}
+
+
+.rocolaTVTimerLabel {
+    background:
+        linear-gradient(
+            90deg,
+            #d991ff,
+            #d7e2ff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+#rocolaTVTimer {
+    font-size: 7.5vw;
+
+    filter:
+        drop-shadow(0 0 .5vw rgba(255,255,255,.38))
+        drop-shadow(0 0 1.5vw rgba(92, 128, 255, .45));
+}
+
+
+/* últimos segundos */
+
+#rocolaTVTimer.danger {
+    color: #ff5678;
+
+    filter:
+        drop-shadow(0 0 .5vw rgba(255,65,100,.75))
+        drop-shadow(0 0 1.7vw rgba(255,36,85,.65));
+
+    animation:
+        rocolaDangerMega .42s ease-in-out infinite alternate;
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes rocolaMegaWinner {
+
+    0% {
+        transform: scale(.35);
+        opacity: 0;
+        filter: blur(.5vw);
+    }
+
+    52% {
+        transform: scale(1.20);
+        opacity: 1;
+    }
+
+    72% {
+        transform: scale(.96);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+@keyframes rocolaLightsMove {
+
+    0% {
+        transform:
+            translateX(-2%)
+            rotate(-1deg);
+    }
+
+    100% {
+        transform:
+            translateX(2%)
+            rotate(1deg);
+    }
+}
+
+
+@keyframes rocolaNeonPulse {
+
+    from {
+        opacity: .60;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes rocolaDangerMega {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.13);
+    }
+}
+/* =========================
+   AJUSTE DE NITIDEZ
+========================= */
+
+.rocolaTVBrand {
+    filter:
+        drop-shadow(0 0 .25vw rgba(183,92,255,.45));
+}
+
+.rocolaTVMachine {
+    box-shadow:
+        0 0 .45vw rgba(227,113,255,.28),
+        0 0 1.6vw rgba(151,47,255,.16),
+        0 2vw 4vw rgba(0,0,0,.48),
+        inset 0 0 2vw rgba(144,51,255,.05);
+}
+
+.rocolaTVWindow {
+    box-shadow:
+        inset 0 0 2.8vw rgba(159,57,255,.16),
+        0 0 .45vw rgba(231,135,255,.35),
+        0 0 1.3vw rgba(167,67,255,.18);
+}
+
+#rocolaTVWord {
+    filter: none;
+
+    text-shadow:
+        0 2px 0 rgba(255,255,255,.12),
+        0 0 .35vw rgba(255,255,255,.22),
+        0 0 .9vw rgba(196,92,255,.42);
+}
+
+.rocolaTVTimerBox {
+    box-shadow:
+        0 0 .5vw rgba(105,154,255,.28),
+        0 0 1.5vw rgba(76,91,255,.16),
+        inset 0 0 2vw rgba(94,71,255,.06);
+}
+
+#rocolaTVTimer {
+    filter: none;
+
+    text-shadow:
+        0 0 .35vw rgba(255,255,255,.30),
+        0 0 .8vw rgba(92,128,255,.30);
+}
+
+#rocolaTVOverlay::before {
+    filter: blur(.45vw);
+}
+/* =========================================================
+   ROCOLA GIGANTE
+========================================================= */
+
+.jukeboxStage {
+    position: absolute;
+    inset: 16vh 4vw 4vh 4vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3vw;
+}
+
+.jukeboxShell {
+    position: relative;
+
+    width: 67vw;
+    height: 76vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.jukeboxArch {
+    position: relative;
+
+    width: 100%;
+    height: 68vh;
+
+    padding: .35vw;
+
+    border-radius:
+        9vw 9vw 2.6vw 2.6vw;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ff58ff 0%,
+            #8c54ff 35%,
+            #3f7dff 68%,
+            #2dc8ff 100%
+        );
+
+    box-shadow:
+        0 0 1vw rgba(224, 76, 255, .65),
+        0 0 3vw rgba(138, 69, 255, .35),
+        0 0 5vw rgba(53, 111, 255, .18);
+}
+
+.jukeboxArchInner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 5vh 3vw 3vh;
+
+    border-radius:
+        8.6vw 8.6vw 2.3vw 2.3vw;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 18%,
+            rgba(102, 47, 170, .58),
+            transparent 40%
+        ),
+        linear-gradient(
+            180deg,
+            #160721,
+            #090510 58%,
+            #05040c
+        );
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 4vw rgba(164, 62, 255, .14);
+}
+
+.jukeboxArchInner::before {
+    content: "";
+
+    position: absolute;
+    inset: 1.1vw;
+
+    border:
+        .12vw solid rgba(255,255,255,.12);
+
+    border-radius:
+        7.5vw 7.5vw 1.8vw 1.8vw;
+
+    pointer-events: none;
+}
+
+.jukeboxTopGlow {
+    position: absolute;
+
+    top: 1.5vh;
+    left: 16%;
+
+    width: 68%;
+    height: .22vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ff59ff,
+            #a45cff,
+            #498aff,
+            #2bd0ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1vw #c757ff,
+        0 0 2.5vw rgba(72, 111, 255, .8);
+}
+
+
+/* Ventana de palabra dentro de la rocola */
+
+.jukeboxShell .rocolaTVLabel {
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+
+    font-size: 1vw;
+}
+
+.jukeboxShell .rocolaTVWindow {
+    width: 86%;
+    height: 28vh;
+
+    margin: 0 auto;
+
+    border-radius: 1.6vw;
+
+    border:
+        .17vw solid rgba(229, 137, 255, .9);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(88, 35, 136, .62),
+            rgba(25, 10, 44, .88) 50%,
+            rgba(6, 4, 12, .98)
+        );
+
+    box-shadow:
+        inset 0 0 4vw rgba(150, 57, 255, .20),
+        0 0 .8vw rgba(231, 118, 255, .60),
+        0 0 2vw rgba(119, 72, 255, .32);
+}
+
+.jukeboxShell #rocolaTVWord {
+    font-size: 6.2vw;
+}
+
+
+/* Instrucción */
+
+.jukeboxShell #rocolaTVInstruction {
+    height: 7vh;
+
+    font-size: 1.25vw;
+}
+
+
+/* Parte inferior tipo parlantes */
+
+.jukeboxSpeakerArea {
+    position: absolute;
+
+    left: 7%;
+    right: 7%;
+    bottom: 3vh;
+
+    height: 18vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+
+    align-items: center;
+    gap: 2vw;
+}
+
+.jukeboxSpeaker {
+    position: relative;
+
+    width: 9vw;
+    height: 9vw;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #0a0a12 0%,
+            #07070d 48%,
+            #030306 100%
+        );
+
+    border:
+        .18vw solid rgba(172, 96, 255, .7);
+
+    box-shadow:
+        0 0 1vw rgba(176, 70, 255, .35),
+        inset 0 0 1.2vw rgba(0,0,0,.8);
+}
+
+.jukeboxSpeaker.right {
+    border-color:
+        rgba(63, 151, 255, .75);
+
+    box-shadow:
+        0 0 1vw rgba(48, 132, 255, .35),
+        inset 0 0 1.2vw rgba(0,0,0,.8);
+}
+
+.speakerRing {
+    position: absolute;
+    inset: 15%;
+
+    border-radius: 50%;
+
+    border:
+        .14vw solid rgba(255,255,255,.12);
+}
+
+.speakerCore {
+    position: absolute;
+    inset: 35%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #393240,
+            #111016 70%
+        );
+
+    box-shadow:
+        inset 0 0 .7vw #000;
+}
+
+
+/* Ecualizador central */
+
+.jukeboxCenterPanel {
+    height: 12vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 1.4vw;
+
+    border:
+        .1vw solid rgba(255,255,255,.10);
+
+    background:
+        rgba(4,4,11,.72);
+
+    box-shadow:
+        inset 0 0 1.5vw rgba(120, 66, 255, .10);
+}
+
+.jukeboxEqualizer {
+    height: 7vh;
+
+    display: flex;
+    align-items: flex-end;
+
+    gap: .55vw;
+}
+
+.jukeboxEqualizer span {
+    width: .75vw;
+
+    border-radius: .4vw .4vw 0 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #50cfff,
+            #895dff,
+            #ed45ff
+        );
+
+    box-shadow:
+        0 0 .7vw rgba(127, 78, 255, .55);
+
+    animation:
+        jukeboxEqualizerMove
+        .8s ease-in-out infinite alternate;
+}
+
+.jukeboxEqualizer span:nth-child(1) {
+    height: 25%;
+}
+
+.jukeboxEqualizer span:nth-child(2) {
+    height: 60%;
+    animation-delay: -.3s;
+}
+
+.jukeboxEqualizer span:nth-child(3) {
+    height: 90%;
+    animation-delay: -.1s;
+}
+
+.jukeboxEqualizer span:nth-child(4) {
+    height: 45%;
+    animation-delay: -.5s;
+}
+
+.jukeboxEqualizer span:nth-child(5) {
+    height: 75%;
+    animation-delay: -.2s;
+}
+
+.jukeboxEqualizer span:nth-child(6) {
+    height: 35%;
+    animation-delay: -.6s;
+}
+
+.jukeboxEqualizer span:nth-child(7) {
+    height: 68%;
+    animation-delay: -.4s;
+}
+
+
+/* Base de la rocola */
+
+.jukeboxBase {
+    width: 82%;
+    height: 6vh;
+
+    position: relative;
+
+    border-radius:
+        0 0 3vw 3vw;
+
+    background:
+        linear-gradient(
+            180deg,
+            #13071c,
+            #050308
+        );
+
+    border:
+        .12vw solid rgba(160, 112, 255, .32);
+
+    border-top: 0;
+
+    box-shadow:
+        0 1vw 3vw rgba(0,0,0,.55);
+}
+
+.jukeboxBaseLight {
+    position: absolute;
+
+    left: 12%;
+    right: 12%;
+    bottom: 1.1vh;
+
+    height: .15vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #f34fff,
+            #776dff,
+            #37b8ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 1vw rgba(139, 81, 255, .75);
+}
+
+
+/* Timer al lado de la rocola */
+
+.jukeboxStage .rocolaTVTimerBox {
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    width: 14vw;
+    height: 34vh;
+
+    flex-shrink: 0;
+}
+
+
+/* Ocultamos el panel viejo porque ahora usamos la carcasa */
+
+.rocolaTVMachine {
+    display: none;
+}
+
+
+/* Ecualizador */
+
+@keyframes jukeboxEqualizerMove {
+
+    from {
+        transform: scaleY(.45);
+        opacity: .65;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+/* ==================================================
+   RODILLO DE PALABRAS
+================================================== */
+
+.rocolaTVRoller {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1.2vh;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.rocolaTVWord {
+    width: 100%;
+
+    text-align: center;
+
+    font-weight: 1000;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+}
+
+.rocolaTVWord.main {
+    font-size: 5.8vw;
+
+    color: white;
+
+    opacity: 1;
+
+    transform: scale(1);
+
+    text-shadow:
+        0 0 .4vw rgba(255,255,255,.25),
+        0 0 1.1vw rgba(196,92,255,.45);
+}
+
+.rocolaTVWord.ghost {
+    font-size: 2.1vw;
+
+    opacity: .22;
+
+    filter: blur(.03vw);
+
+    color: #d6c8ff;
+}
+
+.rocolaTVWord.roll {
+    animation:
+        rocolaWordRoll .28s
+        cubic-bezier(.22,.75,.25,1);
+}
+
+@keyframes rocolaWordRoll {
+
+    0% {
+        transform: translateY(4.5vh);
+        opacity: 0;
+        filter: blur(.18vw);
+    }
+
+    45% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}/* =========================================================
+   ROCOLA - LOOK JUKEBOX / SHOW
+   SOLO CSS
+========================================================= */
+
+/* Más presencia general */
+.jukeboxShell {
+    filter:
+        drop-shadow(0 2.2vw 3vw rgba(0,0,0,.58));
+}
+
+
+/* Arco exterior tipo cromado + neón */
+.jukeboxArch {
+    padding: .30vw;
+
+    background:
+        linear-gradient(
+            115deg,
+            #ff59ff 0%,
+            #b758ff 22%,
+            #754dff 48%,
+            #378cff 72%,
+            #35d6ff 100%
+        );
+
+    box-shadow:
+        0 0 .55vw rgba(238,91,255,.65),
+        0 0 1.6vw rgba(154,67,255,.40),
+        0 0 2.8vw rgba(50,124,255,.24);
+}
+
+
+/* Interior oscuro con sensación metálica */
+.jukeboxArchInner {
+    background:
+        radial-gradient(
+            ellipse at 50% 8%,
+            rgba(156,73,220,.28),
+            transparent 31%
+        ),
+        linear-gradient(
+            180deg,
+            #17091f 0%,
+            #0c0714 46%,
+            #05040a 100%
+        );
+
+    box-shadow:
+        inset 0 .4vw .8vw rgba(255,255,255,.035),
+        inset 0 0 3vw rgba(125,51,191,.10);
+}
+
+
+/* Segunda línea interior tipo marco cromado */
+.jukeboxArchInner::before {
+    border:
+        .10vw solid rgba(205,194,224,.20);
+
+    box-shadow:
+        inset 0 0 .45vw rgba(255,255,255,.05),
+        0 0 .4vw rgba(160,105,255,.08);
+}
+
+
+/* Visor central más parecido a cristal */
+.jukeboxShell .rocolaTVWindow {
+    border:
+        .15vw solid rgba(221,148,255,.82);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 44%,
+            rgba(96,42,140,.58),
+            rgba(28,11,47,.92) 52%,
+            rgba(5,4,11,.99) 100%
+        );
+
+    box-shadow:
+        inset 0 .6vw 1.5vw rgba(255,255,255,.025),
+        inset 0 0 2.8vw rgba(152,66,218,.16),
+        0 0 .45vw rgba(233,141,255,.48),
+        0 0 1.4vw rgba(151,74,255,.24);
+}
+
+
+/* Reflejo de vidrio */
+.jukeboxShell .rocolaTVWindow::before {
+    content: "";
+    position: absolute;
+
+    top: 5%;
+    left: 8%;
+
+    width: 84%;
+    height: 28%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,.055),
+            transparent 72%
+        );
+
+    pointer-events: none;
+}
+
+
+
+
+
+/* Parlantes más reales */
+.jukeboxSpeaker {
+    background:
+        radial-gradient(
+            circle at 46% 42%,
+            #28232d 0%,
+            #0d0b11 22%,
+            #050507 55%,
+            #020203 100%
+        );
+
+    border:
+        .12vw solid rgba(204,103,255,.52);
+
+    box-shadow:
+        0 0 .45vw rgba(192,74,255,.30),
+        inset 0 0 .7vw rgba(255,255,255,.025),
+        inset 0 0 1.8vw #000;
+}
+
+.jukeboxSpeaker.right {
+    border-color:
+        rgba(67,151,255,.58);
+
+    box-shadow:
+        0 0 .45vw rgba(56,136,255,.30),
+        inset 0 0 .7vw rgba(255,255,255,.025),
+        inset 0 0 1.8vw #000;
+}
+
+
+/* Aro exterior de parlante */
+.speakerRing {
+    inset: 12%;
+
+    border:
+        .10vw solid rgba(200,190,215,.17);
+
+    box-shadow:
+        inset 0 0 .5vw rgba(255,255,255,.025);
+}
+
+
+/* Centro del parlante */
+.speakerCore {
+    inset: 34%;
+
+    background:
+        radial-gradient(
+            circle at 38% 35%,
+            #47404d,
+            #18151c 44%,
+            #070708 75%
+        );
+}
+
+
+/* Ecualizador más limpio */
+.jukeboxCenterPanel {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(13,10,20,.93),
+            rgba(4,4,8,.96)
+        );
+
+    border:
+        .08vw solid rgba(177,157,205,.15);
+
+    box-shadow:
+        inset 0 0 1vw rgba(117,75,168,.08);
+}
+
+.jukeboxEqualizer span {
+    width: .62vw;
+
+    background:
+        linear-gradient(
+            180deg,
+            #45d8ff 0%,
+            #5e85ff 35%,
+            #9b58ff 65%,
+            #ea4eff 100%
+        );
+
+    box-shadow:
+        0 0 .35vw rgba(104,110,255,.38);
+}
+
+
+/* Base más pesada / física */
+.jukeboxBase {
+    background:
+        linear-gradient(
+            180deg,
+            #130c18 0%,
+            #09070d 45%,
+            #030305 100%
+        );
+
+    border:
+        .10vw solid rgba(167,142,189,.17);
+
+    box-shadow:
+        0 .8vw 2.2vw rgba(0,0,0,.55);
+}
+
+
+/* Título superior dentro de la máquina */
+.jukeboxShell .rocolaTVLabel {
+    color: #eee8f5;
+
+    letter-spacing: .85vw;
+
+    text-shadow:
+        0 0 .35vw rgba(195,124,255,.28);
+}
+
+
+/* Palabras laterales del rodillo más legibles */
+.rocolaTVWord.ghost {
+    opacity: .30;
+
+    color: #c5b5dc;
+
+    filter: none;
+}
+
+
+/* Palabra principal súper nítida */
+.rocolaTVWord.main,
+#rocolaTVWord {
+    color: #ffffff;
+
+    text-shadow:
+        0 .08vw 0 rgba(255,255,255,.15),
+        0 0 .35vw rgba(255,255,255,.20),
+        0 0 .75vw rgba(181,91,255,.36);
+
+    filter: none;
+}
+
+
+/* Cronómetro más integrado al universo visual */
+.jukeboxStage .rocolaTVTimerBox {
+    border:
+        .11vw solid rgba(92,145,255,.58);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(17,17,42,.97),
+            rgba(5,6,17,.99)
+        );
+
+    box-shadow:
+        0 0 .45vw rgba(70,137,255,.32),
+        0 0 1.4vw rgba(62,79,255,.17),
+        inset 0 0 1.4vw rgba(82,74,169,.07);
+}
+
+
+/* Detalle luminoso inferior del escenario */
+.jukeboxStage::after {
+    content: "";
+
+    position: absolute;
+
+    left: 13%;
+    right: 20%;
+    bottom: -1vh;
+
+    height: 8vh;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(178,58,255,.16),
+            rgba(53,100,255,.07) 38%,
+            transparent 70%
+        );
+
+    filter: blur(1.4vw);
+}

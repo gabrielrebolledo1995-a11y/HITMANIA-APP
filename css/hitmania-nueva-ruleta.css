@@ -1,0 +1,1111 @@
+/*==========================================================
+  HITMANÍA SELECTOR V11
+  BLOQUE 1
+==========================================================*/
+
+:root{
+
+    --bg:#050512;
+
+    --panel:#101021;
+
+    --violet:#8f4dff;
+    --violet2:#b969ff;
+
+    --cyan:#39d7ff;
+
+    --white:#ffffff;
+
+    --text:#e9e9ff;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:var(--bg);
+
+    font-family:
+
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+}
+
+body{
+
+    position:relative;
+
+    color:white;
+
+}
+
+/*==========================================================
+  FONDO
+==========================================================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:0;
+
+    background:
+
+        radial-gradient(circle at 20% 15%,
+            rgba(171,74,255,.16),
+            transparent 28%),
+
+        radial-gradient(circle at 80% 18%,
+            rgba(42,198,255,.12),
+            transparent 30%),
+
+        radial-gradient(circle at 50% 55%,
+            rgba(113,47,255,.18),
+            transparent 42%),
+
+        linear-gradient(
+            180deg,
+            #0b0b18 0%,
+            #05050d 100%);
+
+}
+
+/*==========================================================
+  HALOS
+==========================================================*/
+
+.background-left-glow,
+.background-right-glow{
+
+    position:absolute;
+
+    width:950px;
+    height:950px;
+
+    border-radius:50%;
+
+    filter:blur(150px);
+
+    opacity:.45;
+
+}
+
+.background-left-glow{
+
+    left:-340px;
+    top:-280px;
+
+    background:#9c4dff;
+
+}
+
+.background-right-glow{
+
+    right:-320px;
+    bottom:-300px;
+
+    background:#18c8ff;
+
+}
+
+/*==========================================================
+  CUADRICULA
+==========================================================*/
+
+.background-grid{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.045;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.18) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.18) 1px,
+            transparent 1px
+        );
+
+    background-size:
+
+        48px 48px;
+
+}
+
+/*==========================================================
+  PISO
+==========================================================*/
+
+.background-floor{
+
+    position:absolute;
+
+    left:-5%;
+    right:-5%;
+
+    bottom:-180px;
+
+    height:48vh;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at center,
+
+            rgba(181,82,255,.20),
+
+            rgba(55,22,115,.10),
+
+            transparent 72%
+
+        );
+
+    filter:blur(70px);
+
+}
+
+/*==========================================================
+  ESCENARIO
+==========================================================*/
+
+.stage{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==========================================================
+  TITULO
+==========================================================*/
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:55px;
+
+}
+
+.logo{
+
+    font-size:clamp(72px,6vw,110px);
+
+    font-weight:1000;
+
+    letter-spacing:3px;
+
+    font-style:italic;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #ffffff 0%,
+
+            #f3dcff 24%,
+
+            #d38dff 46%,
+
+            #965bff 72%,
+
+            #42d9ff 100%
+
+        );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    filter:
+
+        drop-shadow(0 0 12px rgba(255,255,255,.35))
+
+        drop-shadow(0 0 28px rgba(178,74,255,.70))
+
+        drop-shadow(0 0 46px rgba(41,193,255,.30));
+
+}
+
+.subtitle{
+
+    margin-top:10px;
+
+    color:#beb7dd;
+
+    font-size:16px;
+
+    font-weight:800;
+
+    letter-spacing:10px;
+
+    text-transform:uppercase;
+
+}
+
+/*==========================================================
+  CONTENEDORES VACIOS
+  (los completaremos en el bloque 2)
+==========================================================*/
+
+.machine-wrapper{
+
+    width:min(1700px,95vw);
+
+}
+
+.machine{
+
+    position:relative;
+
+}
+
+.result-area{
+
+    margin-top:50px;
+
+    text-align:center;
+
+}
+/*==========================================================
+  BLOQUE 2
+  MÁQUINA
+==========================================================*/
+
+.machine-wrapper{
+
+    position:relative;
+
+    width:min(1700px,95vw);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+/* LEDS */
+
+.led-strip{
+
+    width:100%;
+
+    height:18px;
+
+    border-radius:30px;
+
+    margin:20px 0;
+
+    background:
+
+    repeating-linear-gradient(
+
+        90deg,
+
+        rgba(255,255,255,1) 0px,
+
+        rgba(255,255,255,1) 8px,
+
+        transparent 8px,
+
+        transparent 22px
+
+    );
+
+    box-shadow:
+
+        0 0 10px white,
+
+        0 0 20px var(--violet),
+
+        0 0 40px var(--cyan);
+
+}
+
+/* CUERPO */
+
+.machine{
+
+    position:relative;
+
+    width:100%;
+
+    height:430px;
+
+    border-radius:55px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(17,17,35,.98),
+
+            rgba(8,8,18,.98)
+
+        );
+
+    border:2px solid rgba(180,120,255,.40);
+
+    overflow:hidden;
+
+    box-shadow:
+
+        inset 0 0 120px rgba(120,50,255,.20),
+
+        0 0 60px rgba(120,50,255,.25);
+
+}
+
+/* CRISTAL */
+
+.machine-glass{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(255,255,255,.10),
+
+            transparent 20%,
+
+            transparent 80%,
+
+            rgba(255,255,255,.05)
+
+        );
+
+}
+
+/* SOMBRA */
+
+.machine-shadow{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+
+            circle at center,
+
+            transparent 30%,
+
+            rgba(0,0,0,.45)
+
+        );
+
+}
+
+/* MARCO CENTRAL */
+
+.machine-frame{
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:980px;
+
+    height:260px;
+
+    border-radius:38px;
+
+    border:4px solid rgba(215,170,255,.80);
+
+    overflow:hidden;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #090912,
+
+            #030306
+
+        );
+
+    box-shadow:
+
+        0 0 25px rgba(180,80,255,.60),
+
+        0 0 80px rgba(100,170,255,.18),
+
+        inset 0 0 30px rgba(255,255,255,.05);
+
+}
+
+/* REFLEJO */
+
+.selector-highlight{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(255,255,255,.08),
+
+            transparent 25%
+
+        );
+
+}
+/*==========================================================
+  BLOQUE 3
+  VIEWPORT + TARJETAS + FLECHAS
+==========================================================*/
+
+.selector-window{
+
+    position:absolute;
+
+    inset:22px 110px;
+
+    border-radius:34px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(8,8,18,.96),
+            rgba(2,2,8,.98)
+        );
+
+}
+
+/*-----------------------------------------*/
+
+.selector-track{
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+/*-----------------------------------------*/
+
+.category-card{
+
+    width:72%;
+
+    height:66px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    color:white;
+
+    text-transform:uppercase;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(74,32,155,.88),
+            rgba(15,55,96,.88)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        inset 0 0 25px rgba(255,255,255,.05),
+
+        0 0 12px rgba(0,0,0,.35);
+
+    opacity:.35;
+
+    transform:scale(.90);
+
+    transition:.35s;
+
+}
+
+/*-----------------------------------------*/
+
+.category-card.selected{
+
+    width:84%;
+
+    height:92px;
+
+    font-size:56px;
+
+    opacity:1;
+
+    transform:scale(1);
+
+    border:2px solid rgba(255,255,255,.22);
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            #5721b8,
+
+            #143d78
+
+        );
+
+    box-shadow:
+
+        0 0 25px rgba(177,80,255,.55),
+
+        0 0 60px rgba(43,190,255,.22),
+
+        inset 0 0 35px rgba(255,255,255,.08);
+
+}
+
+/*-----------------------------------------*/
+
+.selector-arrow{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:74px;
+
+    height:74px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:54px;
+
+    font-weight:900;
+
+    color:white;
+
+    z-index:10;
+
+    user-select:none;
+
+    text-shadow:
+
+        0 0 18px white,
+
+        0 0 40px var(--violet);
+
+}
+
+.selector-arrow-left{
+
+    left:18px;
+
+}
+
+.selector-arrow-right{
+
+    right:18px;
+
+}
+
+/*-----------------------------------------*/
+
+.arrow-glow{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(185,90,255,.35),
+
+            transparent 72%
+
+        );
+
+    filter:blur(16px);
+
+}
+
+/*==========================================================
+  RESULTADO
+==========================================================*/
+
+.result-area{
+
+    margin-top:48px;
+
+}
+
+.result-label{
+
+    color:#beb7d9;
+
+    font-size:18px;
+
+    letter-spacing:8px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+/*-----------------------------------------*/
+
+.result-box{
+
+    position:relative;
+
+    width:720px;
+
+    height:110px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(55,22,125,.95),
+
+            rgba(18,36,90,.95)
+
+        );
+
+    border:2px solid rgba(188,120,255,.50);
+
+    box-shadow:
+
+        0 0 28px rgba(171,84,255,.45),
+
+        inset 0 0 30px rgba(255,255,255,.06);
+
+}
+
+/*-----------------------------------------*/
+
+.result-glow{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(255,255,255,.08),
+
+            transparent 30%
+
+        );
+
+}
+
+/*-----------------------------------------*/
+
+.result-text{
+
+    position:relative;
+
+    z-index:2;
+
+    color:white;
+
+    font-size:52px;
+
+    font-weight:1000;
+
+    letter-spacing:2px;
+
+    text-shadow:
+
+        0 0 18px white,
+
+        0 0 34px var(--violet);
+
+}
+/*==========================================================
+  BLOQUE 4
+  REFINADO DEL RENDER
+==========================================================*/
+
+/*---------------------------------------
+  Máquina más alta
+---------------------------------------*/
+
+.machine{
+
+    height:500px;
+
+}
+
+/*---------------------------------------
+  Viewport más grande
+---------------------------------------*/
+
+.machine-frame{
+
+    width:1280px;
+
+    height:310px;
+
+}
+
+/*---------------------------------------
+  Ventana
+---------------------------------------*/
+
+.selector-window{
+
+    inset:18px 95px;
+
+}
+
+/*---------------------------------------
+  Carril
+---------------------------------------*/
+
+.selector-track{
+
+    gap:24px;
+
+}
+
+/*---------------------------------------
+  Tarjetas superiores
+---------------------------------------*/
+
+.category-card{
+
+    width:74%;
+
+    height:78px;
+
+    border-radius:24px;
+
+    font-size:38px;
+
+    opacity:.23;
+
+    transform:
+
+        scale(.78);
+
+    filter:blur(.6px);
+
+}
+
+/*---------------------------------------
+  Tarjeta central
+---------------------------------------*/
+
+.category-card.selected{
+
+    width:88%;
+
+    height:110px;
+
+    border-radius:30px;
+
+    font-size:68px;
+
+    font-weight:1000;
+
+    transform:scale(1);
+
+    opacity:1;
+
+    filter:none;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            #5d22cf,
+
+            #214f9d
+
+        );
+
+    box-shadow:
+
+        0 0 25px rgba(172,90,255,.65),
+
+        0 0 80px rgba(52,186,255,.25),
+
+        inset 0 0 30px rgba(255,255,255,.10);
+
+}
+
+/*---------------------------------------
+  Flechas
+---------------------------------------*/
+
+.selector-arrow{
+
+    width:60px;
+
+    height:60px;
+
+    font-size:70px;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 10px white,
+
+        0 0 25px #b35fff;
+
+}
+
+.selector-arrow-left{
+
+    left:26px;
+
+}
+
+.selector-arrow-right{
+
+    right:26px;
+
+}
+
+/*---------------------------------------
+  Resultado
+---------------------------------------*/
+
+.result-area{
+
+    margin-top:65px;
+
+}
+
+.result-label{
+
+    font-size:17px;
+
+    letter-spacing:12px;
+
+}
+
+.result-box{
+
+    width:760px;
+
+    height:115px;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(60,22,145,.95),
+
+            rgba(20,48,105,.95)
+
+        );
+
+    box-shadow:
+
+        0 0 30px rgba(177,82,255,.60),
+
+        inset 0 0 40px rgba(255,255,255,.08);
+
+}
+
+.result-text{
+
+    font-size:58px;
+
+    font-weight:1000;
+
+    text-shadow:
+
+        0 0 16px white,
+
+        0 0 35px #a24fff;
+
+}
+
+/*---------------------------------------
+  Más brillo
+---------------------------------------*/
+
+.machine::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(255,255,255,.05),
+
+            transparent 24%
+
+        );
+
+}
+
+/*---------------------------------------
+  Viñeta
+---------------------------------------*/
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            transparent 55%,
+
+            rgba(0,0,0,.35)
+
+        );
+
+}

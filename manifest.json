@@ -1,0 +1,22 @@
+{
+  "name": "HITMANÍA",
+  "short_name": "HITMANÍA",
+  "description": "HITMANÍA - El juego musical",
+  "start_url": "./dashboard.html",
+  "display": "standalone",
+  "background_color": "#140022",
+  "theme_color": "#7a20d9",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/hitmania-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/hitmania-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+.classicWorkspace,
+.karaokeWorkspace {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 390px;
+    gap:18px;
+    align-items:start;
+}
+
+.classicWorkspace > .card,
+.karaokeWorkspace > .card {
+    min-width:0;
+}
+
+.showQueueCard,
+.karaokeQueueCard {
+    position:sticky;
+    top:18px;
+    max-height:calc(100vh - 36px);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    border-color:#8e52ff66;
+    background:linear-gradient(155deg,#161132f2,#09091df2);
+    box-shadow:0 20px 60px #00000040;
+}
+
+.showQueueHeader {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+}
+
+.showQueueHeader h2 {
+    margin:0 0 6px;
+    font-size:24px;
+}
+
+.showQueueHeader .help {
+    margin:0;
+    font-size:13px;
+}
+
+.showQueueSummary {
+    display:inline-flex;
+    margin-top:12px;
+    padding:7px 10px;
+    border-radius:999px;
+    background:#ffffff0d;
+    border:1px solid #ffffff18;
+    color:#d7ddff;
+    font-size:12px;
+    font-weight:900;
+}
+
+.queueAdd {
+    background:linear-gradient(90deg,#9a35ff,#ff3c9e);
+    min-width:100px;
+}
+
+.queueClear {
+    background:#8c294e;
+    flex:0 0 auto;
+    padding:10px 12px;
+    font-size:12px;
+}
+
+#showQueueRows,
+#karaokeQueueRows {
+    overflow:auto;
+    padding-right:3px;
+}
+
+.queueRow {
+    display:grid;
+    grid-template-columns:18px 44px minmax(0,1fr) auto;
+    gap:10px;
+    align-items:center;
+    padding:12px 10px;
+    margin-top:9px;
+    border:1px solid #ffffff18;
+    border-radius:14px;
+    background:linear-gradient(90deg,#ffffff09,#ffffff04);
+    transition:transform .18s ease,border-color .18s ease,background .18s ease,opacity .18s ease;
+    cursor:grab;
+}
+
+.queueRow:hover {
+    transform:translateY(-1px);
+    border-color:#9c63ff80;
+    background:#ffffff0d;
+}
+
+.queueRow.dragging {
+    opacity:.45;
+    cursor:grabbing;
+}
+
+.queueRow.dragOver {
+    border-color:#20cfff;
+    background:#20cfff16;
+}
+
+.queueDrag {
+    color:#747ba8;
+    font-weight:900;
+    letter-spacing:-3px;
+    user-select:none;
+}
+
+.queueNumber {
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:1px;
+    background:linear-gradient(135deg,#7f39ff,#168fff);
+    box-shadow:0 8px 20px #5b39ff40;
+}
+
+.queueInfo {
+    min-width:0;
+}
+
+.queueInfo b {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:15px;
+}
+
+.queueInfo .meta {
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:12px;
+}
+
+.queueActions {
+    display:flex;
+    gap:5px;
+}
+
+.queueMove,.queueDelete {
+    width:32px;
+    height:32px;
+    padding:0;
+    display:grid;
+    place-items:center;
+}
+
+.queueMove {
+    background:#30365e;
+}
+
+.queueDelete {
+    background:#a8325c;
+}
+
+.queueMove:disabled {
+    opacity:.25;
+    cursor:not-allowed;
+}
+
+.queueEmpty {
+    margin-top:12px;
+    padding:28px 16px;
+    border:1px dashed #ffffff28;
+    border-radius:15px;
+    color:#b8c6ff;
+    text-align:center;
+    line-height:1.6;
+}
+
+.showQueueToast {
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:9999;
+    min-width:280px;
+    max-width:420px;
+    grid-template-columns:1fr;
+    gap:4px;
+    padding:16px 18px;
+    border-radius:16px;
+    border:1px solid #ffffff25;
+    color:#fff;
+    background:#12122bee;
+    box-shadow:0 18px 55px #00000075;
+    backdrop-filter:blur(14px);
+    opacity:0;
+    transform:translateY(18px) scale(.98);
+    transition:opacity .22s ease,transform .22s ease;
+}
+
+.showQueueToast.visible {
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.showQueueToast strong {
+    font-size:15px;
+}
+
+.showQueueToast span {
+    color:#c8d1ff;
+    font-size:13px;
+}
+
+.showQueueToast.success {
+    border-color:#27e5a966;
+}
+
+.showQueueToast.warning {
+    border-color:#ffbb3c77;
+}
+
+@media(max-width:1050px) {
+    .classicWorkspace,
+.karaokeWorkspace {
+        grid-template-columns:1fr;
+    }
+
+    .showQueueCard,
+.karaokeQueueCard {
+        position:relative;
+        top:auto;
+        max-height:none;
+    }
+}
+
+@media(max-width:750px) {
+    .showQueueHeader {
+        flex-direction:column;
+    }
+
+    .queueRow {
+        grid-template-columns:16px 38px minmax(0,1fr);
+    }
+
+    .queueActions {
+        grid-column:1/-1;
+        justify-content:flex-end;
+    }
+
+    .showQueueToast {
+        left:14px;
+        right:14px;
+        bottom:14px;
+        min-width:0;
+    }
+}

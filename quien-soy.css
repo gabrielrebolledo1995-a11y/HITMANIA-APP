@@ -1,0 +1,504 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #fff;
+    font-family: Inter, system-ui, Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 20% 15%,
+            rgba(166, 56, 255, .18),
+            transparent 32%),
+        radial-gradient(circle at 85% 80%,
+            rgba(49, 91, 255, .12),
+            transparent 35%),
+        linear-gradient(
+            135deg,
+            #07030d,
+            #10061c 50%,
+            #05040b
+        );
+}
+
+button {
+    font-family: inherit;
+}
+
+.whoApp {
+    width: min(1200px, 94vw);
+    margin: auto;
+    padding: 32px 0 45px;
+}
+
+
+/* ===============================
+   CABECERA
+================================ */
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+.brand {
+    color: #c061ff;
+    font-size: 16px;
+    font-weight: 1000;
+    letter-spacing: 6px;
+
+    text-shadow:
+        0 0 18px rgba(192,97,255,.45);
+}
+
+h1 {
+    margin: 7px 0 0;
+
+    font-size: 34px;
+    font-weight: 1000;
+    letter-spacing: 1px;
+}
+
+.modeInfo {
+    max-width: 360px;
+
+    color: #bcb3ca;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ===============================
+   PANEL PRINCIPAL
+================================ */
+
+.gamePanel {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 18px;
+}
+
+.secretBox,
+.pointsBox,
+.clueBox,
+.statusPanel {
+    border: 1px solid rgba(196,126,255,.20);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(28,13,47,.92),
+            rgba(10,7,18,.95)
+        );
+
+    box-shadow:
+        0 16px 45px rgba(0,0,0,.30),
+        inset 0 0 30px rgba(146,57,255,.04);
+}
+
+
+/* ===============================
+   RESPUESTA DEL CONDUCTOR
+================================ */
+
+.secretBox {
+    min-height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 24px 30px;
+
+    border-radius: 20px;
+}
+
+.smallLabel {
+    color: #a998bd;
+
+    font-size: 11px;
+    font-weight: 1000;
+
+    letter-spacing: 2.2px;
+}
+
+.artistName {
+    margin-top: 12px;
+
+    color: #fff;
+
+    font-size: 42px;
+    line-height: 1;
+
+    font-weight: 1000;
+
+    text-shadow:
+        0 0 20px rgba(188,85,255,.32);
+}
+
+
+/* ===============================
+   PUNTOS
+================================ */
+
+.pointsBox {
+    min-height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.pointsValue {
+    margin-top: 4px;
+
+    color: #d388ff;
+
+    font-size: 58px;
+    line-height: 1;
+
+    font-weight: 1000;
+
+    text-shadow:
+        0 0 25px rgba(196,83,255,.40);
+}
+
+.pointsText {
+    margin-top: 6px;
+
+    color: #a99ab8;
+
+    font-size: 11px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+
+/* ===============================
+   PISTA
+================================ */
+
+.clueBox {
+    grid-column: 1 / -1;
+
+    min-height: 245px;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.clueBox::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d05aff,
+            #6f76ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 18px rgba(183,80,255,.65);
+}
+
+.clueTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clueNumber {
+    color: #d68cff;
+
+    font-size: 14px;
+    font-weight: 1000;
+    letter-spacing: 2px;
+}
+
+.clueProgress {
+    color: #91869e;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.clueText {
+    min-height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px 40px;
+
+    text-align: center;
+
+    font-size: 31px;
+    line-height: 1.3;
+
+    font-weight: 900;
+}
+
+
+/* ===============================
+   BOTONES
+================================ */
+
+.controls {
+    display: grid;
+
+    grid-template-columns:
+        1.25fr 1.25fr 1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.btn {
+    min-height: 66px;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 1000;
+
+    letter-spacing: .5px;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        filter .15s ease,
+        opacity .15s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: .28;
+    cursor: default;
+}
+
+.btn.new {
+    background:
+        linear-gradient(
+            135deg,
+            #8738e8,
+            #bc4cff
+        );
+}
+
+.btn.clue {
+    background:
+        linear-gradient(
+            135deg,
+            #352458,
+            #51347d
+        );
+}
+
+.btn.correct {
+    background:
+        linear-gradient(
+            135deg,
+            #08784b,
+            #0fa968
+        );
+}
+
+.btn.wrong {
+    background:
+        linear-gradient(
+            135deg,
+            #8b243c,
+            #c23855
+        );
+}
+
+
+/* ===============================
+   ESTADO
+================================ */
+
+.statusPanel {
+    margin-top: 18px;
+
+    padding: 18px 22px;
+
+    border-radius: 16px;
+}
+
+.statusText {
+    margin-top: 6px;
+
+    color: #d7d0df;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 800px) {
+
+    .topBar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .modeInfo {
+        text-align: left;
+    }
+
+    .gamePanel {
+        grid-template-columns: 1fr;
+    }
+
+    .clueBox {
+        grid-column: auto;
+    }
+
+    .controls {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* =========================================
+   PANTALLA DE ESPERA · ¿QUIÉN SOY?
+========================================= */
+
+.whoTVWaiting {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(145, 55, 255, .25),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #07030d,
+            #10051b 55%,
+            #05040c
+        );
+}
+
+.whoTVWaiting.active {
+    display: flex;
+}
+
+.whoTVWaitingIcon {
+    font-size: 5vw;
+    margin-bottom: 2vh;
+}
+
+.whoTVWaitingTitle {
+    font-size: 4.5vw;
+    font-weight: 1000;
+    letter-spacing: .2vw;
+
+    color: #d18cff;
+
+    text-shadow:
+        0 0 1.5vw rgba(194, 93, 255, .45);
+}
+
+.whoTVWaitingText {
+    margin-top: 2vh;
+
+    font-size: 1.5vw;
+    font-weight: 900;
+    letter-spacing: .25vw;
+
+    color: #b9aec7;
+}
+.backGameBtn {
+    background: #16a34a;
+    color: white;
+}
+.greenTVBtn {
+    background: #16a34a;
+    color: white;
+}
+.scoreControls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.scoreMini {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.scoreMini.minus {
+    background: #b91c1c;
+}
+
+.scoreMini.plus {
+    background: #16a34a;
+}
+
+.scoreMini:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.scoreMini:active {
+    transform: translateY(0);
+}

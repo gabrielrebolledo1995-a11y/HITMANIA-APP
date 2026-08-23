@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   HITMANÍA Game
+  </title>
+<link href="show-mode.css" rel="stylesheet"/>
+<link href="karaoke-launcher.css" rel="stylesheet"/>
+<link href="css/conductor.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="logo">
+     HITMANÍA GAME
+    </div>
+<div>
+<button onclick="openTV()">
+      📺 ABRIR TV
+     </button>
+<button onclick="location.href='dashboard.html'">🏠 INICIO</button><button onclick="location.href='studio.html'">
+      📚 STUDIO
+     </button>
+     <button onclick="location.href='rocola.html'">
+    🎰 ROCOLA
+</button>
+<button onclick="location.href='quien-soy.html'">
+    🎭 ¿QUIÉN SOY?
+</button>
+</div>
+</div>
+<div class="grid">
+<section class="card">
+<div class="round" id="round">
+      RONDA 1
+     </div>
+<div class="current">
+<div class="field">
+<div class="label">
+        CATEGORÍA
+       </div>
+<div class="value" id="cat">
+        Sin seleccionar
+       </div>
+</div>
+<div class="field">
+<div class="label">
+        EMPEZAR DESDE
+       </div>
+<div class="value" id="start">
+        —
+       </div>
+</div>
+<div class="field song">
+<div class="label">
+        CANCIÓN SELECCIONADA — SOLO CONDUCTOR
+       </div>
+<div class="value" id="song">
+        Todavía no hay canción
+       </div>
+<div id="artist" style="color:#9edfff;margin-top:6px;font-size:20px;font-weight:800">
+</div>
+</div>
+</div>
+<div class="searchbox">
+<input autocomplete="off" id="quickSearch" onfocus="showResults()" oninput="showResults()" placeholder="🔎 Buscar canción o artista…"/>
+<div class="results" id="results">
+</div>
+</div>
+<section class="classicQueuePlayer">
+<div class="queuePlayerHead">
+<div><div class="label">🎮 COLA DEL JUEGO CLÁSICO</div><div class="queueNow" id="classicQueueNow">Todavía no iniciaste la cola</div></div>
+<div class="queueProgressText" id="classicQueueProgress">0 / 0</div>
+</div>
+<div class="queueProgressBar"><div id="classicQueueBar"></div></div>
+<div class="queuePlayerControls">
+<button onclick="startClassicQueue()">▶ INICIAR COLA</button>
+<button onclick="previousClassicQueue()">⏮ ANTERIOR</button>
+<button onclick="nextClassicQueue()">⏭ SIGUIENTE</button>
+</div>
+<div class="classicQueueList" id="classicQueueList"></div>
+</section><div class="actions">
+<button class="action primary" onclick="spin()">
+       🎡 GIRAR RULETA
+      </button>
+<button class="action" onclick="pick()">
+       🎵 SORTEAR CANCIÓN
+      </button>
+<button class="action green wide" onclick="spotify()">
+       ▶ ABRIR CANCIÓN EN SPOTIFY
+      </button>
+<button class="action" onclick="sendRound()">
+       📺 ENVIAR A TV
+      </button>
+<button class="action" onclick="toggleTimer()">
+       ⏱ INICIAR / PARAR
+      </button>
+<button class="action" onclick="reveal()">
+       👁 REVELAR RESPUESTA
+      </button>
+<button class="action primary" onclick="nextRound()">
+       ➡ SIGUIENTE RONDA
+      </button>
+</div>
+<div class="status" id="status">
+      Abrí la TV y comenzá la partida.
+     </div>
+</section>
+<aside>
+<section class="card timerbox">
+<div class="label">
+       TIEMPO
+      </div>
+<div class="timer" id="timer">
+       30
+      </div>
+<div class="timercontrols">
+<button onclick="startTimer()">
+        Iniciar
+       </button>
+<button onclick="pauseTimer()">
+        Pausar
+       </button>
+<button onclick="resetTimer()">
+        Reiniciar
+       </button>
+</div>
+</section>
+<section class="card teams" style="margin-top:16px">
+<div class="team">
+<h3 id="team1">
+        Equipo 1
+       </h3>
+<div class="score" id="s1" style="color:#b66cff">
+        0
+       </div>
+<div class="controls">
+<button onclick="score(1,config.errorPoints)">
+         −1
+        </button>
+<button onclick="score(1,config.correctPoints)">
+         +1
+        </button>
+<button onclick="score(1,5)">
+         +5
+        </button>
+</div>
+</div>
+<div class="team">
+<h3 id="team2">
+        Equipo 2
+       </h3>
+<div class="score" id="s2" style="color:#42c9ff">
+        0
+       </div>
+<div class="controls">
+<button onclick="score(2,config.errorPoints)">
+         −1
+        </button>
+<button onclick="score(2,config.correctPoints)">
+         +1
+        </button>
+<button onclick="score(2,5)">
+         +5
+        </button>
+</div>
+</div>
+<button class="btn studio" onclick="setupTeams()">
+       ✏️ CAMBIAR EQUIPOS
+      </button>
+</section>
+</aside>
+</div>
+</div>
+<script src="show-mode.js">
+</script>
+<script src="karaoke-launcher.js">
+</script>
+<script src="js/conductor.js">
+</script>
+</body>
+</html>

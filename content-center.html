@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HITMANÍA - Centro de Contenido</title>
+
+    <link rel="stylesheet" href="css/studio.css">
+    <link rel="stylesheet" href="assets/css/content-center.css">
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <div class="top">
+
+            <div class="logo">
+                🎵 HITMANÍA
+            </div>
+
+            <button class="btn" onclick="location.href='studio.html'">
+                Volver al Studio
+            </button>
+
+        </div>
+
+        <section class="card">
+
+            <h1>Centro de Contenido</h1>
+
+            <p>
+                Desde acá vas a administrar toda la biblioteca de HITMANÍA.
+            </p>
+
+        </section>
+        <section class="card" id="categoryView" style="display:none;">
+    <button class="btn" id="backToCategories">
+        ← Volver a categorías
+    </button>
+
+    <h2 id="categoryTitle">
+        Categoría
+    </h2>
+
+    <p id="categoryInfo">
+        0 canciones
+    </p>
+
+    <input
+        id="categorySearch"
+        class="search"
+        placeholder="🔍 Buscar dentro de esta categoría..."
+    >
+
+    <div id="categorySongs"></div>
+</section>
+        <div class="content-grid" id="contentGrid">
+
+    <div class="content-card"
+     onclick="location.href='studio.html?category=all'">
+
+    <h3>📚 Todas las canciones</h3>
+
+    <p>Ver toda la biblioteca.</p>
+
+    </div>
+    <div class="content-card">
+        <h3>⭐ Favoritas</h3>
+        <p>Tus canciones preferidas.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>🕒 Recientes</h3>
+        <p>Últimas canciones agregadas.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>🔥 Más usadas</h3>
+        <p>Las canciones que más utilizás.</p>
+    </div>
+
+</div>
+
+    </div>
+<script src="assets/js/content-center.js"></script>
+<script src="assets/js/content-center.js"></script>
+</body>
+</html>

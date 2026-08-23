@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   HITMANÍA v9 · Karaoke
+  </title>
+<link href="css/karaoke.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="logo">
+     HITMANÍA KARAOKE
+    </div>
+<div><button class="btn" onclick="location.href='dashboard.html'">🏠 INICIO</button>
+<button class="btn" onclick="location.href='conductor.html'">
+      🎮 VOLVER AL JUEGO
+     </button>
+<button class="btn" onclick="location.href='studio.html#karaoke'">
+      📚 STUDIO
+     </button>
+<button class="btn" onclick="openTV()">
+      📺 ABRIR TV
+     </button>
+</div>
+</div>
+<div class="grid">
+<section class="card hero">
+<h1>
+      🎤 Karaoke Challenge
+     </h1>
+<p>
+      HITMANÍA pausa solo. El conductor reanuda cuando el participante termina de cantar.
+     </p>
+<div class="songTitle" id="songTitle">
+      Elegí una canción de la biblioteca
+     </div>
+<div class="songArtist" id="songArtist">
+</div>
+<div class="phase" id="phaseLabel">
+      ESPERANDO CANCIÓN
+     </div>
+<div class="videoWrap">
+<div id="ytPlayer">
+</div>
+<div class="challengePreview" id="challengePreview">
+<div class="mic">
+        🎤
+       </div>
+<strong>
+        ¡SEGUÍ VOS!
+       </strong>
+</div>
+</div>
+<div class="progress">
+<div id="bar">
+</div>
+</div>
+<div class="scoreControls">
+    <button class="scoreMini minus" onclick="HitmaniaGlobalScore.change(1, -1)">➖ Equipo 1</button>
+    <button class="scoreMini plus" onclick="HitmaniaGlobalScore.change(1, 1)">➕ Equipo 1</button>
+
+    <button class="scoreMini minus" onclick="HitmaniaGlobalScore.change(2, -1)">➖ Equipo 2</button>
+    <button class="scoreMini plus" onclick="HitmaniaGlobalScore.change(2, 1)">➕ Equipo 2</button>
+</div>
+
+<div class="controls">
+      
+
+<button class="primary wide" id="startBtn" onclick="startKaraoke()">
+       ▶ INICIAR KARAOKE
+      </button>
+<button class="green wide hidden" id="continueBtn" onclick="continueKaraoke()">
+       ▶ CONTINUAR Y ESCUCHAR RESPUESTA
+      </button>
+<button class="green hidden" id="correctBtn" onclick="markResult(true)">
+       ✔ CORRECTO
+      </button>
+<button class="red hidden" id="wrongBtn" onclick="markResult(false)">
+       ✖ INCORRECTO
+      </button>
+<button class="primary hidden" id="nextBtn" onclick="nextKaraokeRound()">
+       ➡ OTRA CANCIÓN
+      </button>
+<button onclick="pauseVideo()">
+       ⏸ PAUSAR
+      </button>
+<button onclick="restartVideo()">
+       ↺ REINICIAR
+      </button>
+<button onclick="seekBy(-5)">
+       ↶ 5 SEG
+      </button>
+<button onclick="seekBy(5)">
+       5 SEG ↷
+      </button>
+<button onclick="sendNow()">
+       📺 ENVIAR A TV
+      </button>
+</div>
+<div class="status" id="status">
+      La biblioteca se prepara una sola vez desde Studio.
+     </div>
+</section>
+<aside class="card">
+<div class="time" id="clock">
+      00:00
+     </div><section class="karaokePlayQueue">
+<div class="karaokeQueueHead"><div><label>🎤 COLA DEL JUEGO KARAOKE</label><div class="karaokePlayNow" id="karaokePlayNow">Todavía no iniciaste la cola</div></div><strong id="karaokePlayProgress">0 / 0</strong></div>
+<div class="progress"><div id="karaokePlayBar"></div></div>
+<div class="karaokeQueueControls">
+<button onclick="startKaraokeQueue()">▶ INICIAR</button>
+<button onclick="previousKaraokeQueue()">⏮</button>
+<button onclick="nextKaraokeQueue()">⏭</button>
+</div>
+<div class="karaokePlayList" id="karaokePlayList"></div>
+</section>
+<label>
+      BUSCAR EN BIBLIOTECA
+     </label>
+<input id="searchSongs" placeholder="Canción, artista o categoría"/>
+<div class="library" id="library">
+</div>
+<p class="hint">
+      Al llegar al segundo configurado, el video se pausa automáticamente y aparece “¡SEGUÍ VOS!”. Después tocás Continuar para escuchar la respuesta real. Recién entonces marcás correcto o incorrecto.
+     </p>
+</aside>
+</div>
+</div>
+<script src="https://www.youtube.com/iframe_api">
+</script>
+<script src="js/global-score.js"></script>
+<script src="js/karaoke.js">
+</script>
+</body>
+</html>

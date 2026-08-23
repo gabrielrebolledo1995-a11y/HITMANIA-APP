@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HITMANÍA · La Rocola</title>
+
+    <link rel="stylesheet" href="rocola.css">
+</head>
+
+<body>
+
+    <main class="rocolaApp">
+
+        <header class="topBar">
+            <div>
+                <div class="brand">HITMANÍA</div>
+                <h1>🎰 LA ROCOLA</h1>
+            </div>
+
+            <div class="roundInfo">
+    <div>Cantá una canción que contenga la palabra</div>
+
+    <button class="btn backGameBtn" onclick="location.href='conductor.html'">
+    🎮 VOLVER AL JUEGO
+</button>
+</div>
+        </header>
+
+
+        <section class="gameArea">
+
+            <div class="machine">
+
+                <div class="machineTitle">
+                    PALABRA
+                </div>
+
+                <div class="slotWindow">
+                    <div id="slotWord" class="slotWord">
+                        ¿LISTOS?
+                    </div>
+                </div>
+
+                <div id="instruction" class="instruction">
+                    Girá la Rocola para comenzar
+                </div>
+
+            </div>
+
+
+            <div class="timerBox">
+
+                <div class="timerLabel">
+                    TIEMPO
+                </div>
+
+                <div id="timer" class="timer">
+                    15
+                </div>
+
+            </div>
+
+        </section>
+
+<div class="scoreControls">
+    <button class="scoreMini minus" onclick="HitmaniaGlobalScore.change(1, -1)">➖ Equipo 1</button>
+    <button class="scoreMini plus" onclick="HitmaniaGlobalScore.change(1, 1)">➕ Equipo 1</button>
+
+    <button class="scoreMini minus" onclick="HitmaniaGlobalScore.change(2, -1)">➖ Equipo 2</button>
+    <button class="scoreMini plus" onclick="HitmaniaGlobalScore.change(2, 1)">➕ Equipo 2</button>
+</div>
+        <section class="controls">
+
+            <button id="spinBtn" class="btn spin">
+                🎰 GIRAR
+            </button>
+
+            <button id="correctBtn" class="btn correct" disabled>
+                ✓ CORRECTO
+            </button>
+
+            <button id="wrongBtn" class="btn wrong" disabled>
+                ✕ INCORRECTO
+            </button>
+            <button id="tvBtn" class="btn tv">
+    📺 ABRIR TV
+</button>
+
+        </section>
+
+
+        <section class="historyBox">
+
+            <div class="historyTitle">
+                PALABRAS QUE YA SALIERON
+            </div>
+
+            <div id="history" class="history">
+                Ninguna todavía
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/global-score.js"></script>
+    <script src="rocola.js"></script>
+
+</body>
+</html>
