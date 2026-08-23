@@ -1061,13 +1061,21 @@ function pick() {
 function spotify() {
     if(!state.song) {
         status.textContent='Primero sorteá o buscá una canción.';
-        return
+        return;
     }
-    let url=(state.song.spotify || '').trim();
-    let ep=url?'/abrir-spotify?url='+encodeURIComponent(url):'/abrir-spotify?q='+encodeURIComponent(state.song.title+' '+state.song.artist);
-    fetch(ep).catch(() => window.open(url || ('https://open.spotify.com/search/'+encodeURIComponent(state.song.title+' '+state.song.artist))))
-}
-async function sendRound() {
+
+    const url = (state.song.spotify || '').trim();
+
+    const spotifyUrl = url ||
+        'https://open.spotify.com/search/' +
+        encodeURIComponent(
+            state.song.title + ' ' + state.song.artist
+        );
+
+    window.location.href = spotifyUrl;
+
+    status.textContent = '▶ Abriendo Spotify...';
+}async function sendRound() {
     state.view='game';
     state.revealed=false;
     status.textContent='Enviado a la TV. La respuesta sigue oculta.';
