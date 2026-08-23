@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HITMANÍA · Juegos</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <main class="dashboard">
+    <div class="brand">HITMANÍA</div>
+    <p class="subtitle">Elegí la ronda que vas a conducir</p>
+    <section class="gameGrid">
+      <a class="gameCard classic" href="conductor.html">
+        <span class="gameIcon">🎮</span>
+        <h2>Juego Clásico</h2>
+        <p>Adivinar canción o artista con Spotify, ruleta, cronómetro y puntajes.</p>
+        <strong>ABRIR JUEGO →</strong>
+      </a>
+      <a class="gameCard karaoke" href="karaoke.html">
+        <span class="gameIcon">🎤</span>
+        <h2>Karaoke Challenge</h2>
+        <p>La canción se pausa sola y el participante debe continuar cantando.</p>
+        <strong>ABRIR KARAOKE →</strong>
+      </a>
+      <a class="gameCard rocola" href="rocola.html">
+  <span class="gameIcon">🎰</span>
+  <h2>La Rocola</h2>
+  <p>Girá una palabra y cantá una canción que la contenga antes de que termine el tiempo.</p>
+  <strong>ABRIR ROCOLA →</strong>
+</a>
+<a class="gameCard quienSoy" href="quien-soy.html">
+  <span class="gameIcon">🎭</span>
+  <h2>¿Quién Soy?</h2>
+  <p>Adiviná el artista o banda con la menor cantidad de pistas posibles.</p>
+  <strong>ABRIR ¿QUIÉN SOY? →</strong>
+</a>
+      <a class="gameCard studio" href="studio.html">
+        <span class="gameIcon">📚</span>
+        <h2>HITMANÍA Studio</h2>
+        <p>Prepará bibliotecas, colas independientes y configuración.</p>
+        <strong>ABRIR STUDIO →</strong>
+      </a>
+      <a class="gameCard tv" href="tv-v3.html" target="hitmania_tv">
+        <span class="gameIcon">📺</span>
+        <h2>Pantalla TV</h2>
+        <p>Abrí la pantalla pública para conectarla al televisor.</p>
+        <strong>ABRIR TV →</strong>
+      </a>
+    </section>
+    <div class="version">HITMANÍA v10.6.4</div>
+  </main>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+</body>
+</html>
